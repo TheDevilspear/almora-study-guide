@@ -1,0 +1,806 @@
+{
+  "stage": "2A",
+  "scikit_learn_version": "1.9.1",
+  "study_start": "2019-01-01",
+  "study_end": "2026-10-31",
+  "period_years": {
+    "19_23": 5,
+    "24_26": 3
+  },
+  "peak_calendar_dates_inclusive": [
+    "03-16",
+    "06-15"
+  ],
+  "firms_reconciliation": "Stage 1 full and peak detection and distinct fire-day counts match by cell and period.",
+  "vif": {
+    "method": "1 / (1 - R²), auxiliary OLS with intercept",
+    "excluded": [
+      "drive_or_track_dist_m"
+    ]
+  },
+  "partial_effects": {
+    "poisson_alpha": 0.0001,
+    "logistic_c": 100,
+    "standardization": "Within each forest mask, after constructing (elevation - mask mean)²",
+    "fit_scope": "Each mask and period fit separately in-sample for descriptive associations"
+  },
+  "seasonal_auc": {
+    "score": "Raw predictor, higher values rank as more likely to burn",
+    "binary_outcome": "At least one distinct seasonal fire-day during 2024–2026 within study cutoff"
+  },
+  "tables": {
+    "table1_spearman": [
+      {
+        "predictor_a": "p19_23_ndmi",
+        "predictor_b": "p19_23_ndvi",
+        "n_cells": 10015,
+        "spearman_rho": 0.9478988420834885
+      },
+      {
+        "predictor_a": "p19_23_ndmi",
+        "predictor_b": "dw_tree_prob",
+        "n_cells": 10015,
+        "spearman_rho": 0.8993598598473823
+      },
+      {
+        "predictor_a": "p19_23_ndmi",
+        "predictor_b": "wc_tree_pct",
+        "n_cells": 10015,
+        "spearman_rho": 0.8441020435175374
+      },
+      {
+        "predictor_a": "p19_23_ndvi",
+        "predictor_b": "dw_tree_prob",
+        "n_cells": 10015,
+        "spearman_rho": 0.9112334750787789
+      },
+      {
+        "predictor_a": "p19_23_ndvi",
+        "predictor_b": "wc_tree_pct",
+        "n_cells": 10015,
+        "spearman_rho": 0.8762642890468774
+      },
+      {
+        "predictor_a": "dw_tree_prob",
+        "predictor_b": "wc_tree_pct",
+        "n_cells": 10015,
+        "spearman_rho": 0.8242588566078335
+      },
+      {
+        "predictor_a": "road_dist_m",
+        "predictor_b": "slope_deg",
+        "n_cells": 10015,
+        "spearman_rho": 0.24109066968791482
+      },
+      {
+        "predictor_a": "road_dist_m",
+        "predictor_b": "elev_m",
+        "n_cells": 10015,
+        "spearman_rho": 0.1918739335220786
+      },
+      {
+        "predictor_a": "road_dist_m",
+        "predictor_b": "wc_tree_pct",
+        "n_cells": 10015,
+        "spearman_rho": 0.27303242692947155
+      },
+      {
+        "predictor_a": "road_dist_m",
+        "predictor_b": "dw_built_prob",
+        "n_cells": 10015,
+        "spearman_rho": -0.5284304781965938
+      }
+    ],
+    "table1_vif": [
+      {
+        "predictor": "elev_m",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.2617580168854565,
+        "vif": 1.3545693998343669
+      },
+      {
+        "predictor": "slope_deg",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.3137611294081226,
+        "vif": 1.4572185325752611
+      },
+      {
+        "predictor": "south_pct",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.1983439939299354,
+        "vif": 1.2474178356153927
+      },
+      {
+        "predictor": "road_dist_m",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.25885588116091063,
+        "vif": 1.349265243535058
+      },
+      {
+        "predictor": "wc_tree_pct",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.758659849096266,
+        "vif": 4.143529355788301
+      },
+      {
+        "predictor": "dw_tree_prob",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.8932507061719321,
+        "vif": 9.367743468267024
+      },
+      {
+        "predictor": "dw_built_prob",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.45491483244332753,
+        "vif": 1.834575694808335
+      },
+      {
+        "predictor": "p19_23_ndvi",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.9229079748281522,
+        "vif": 12.97151031862083
+      },
+      {
+        "predictor": "p19_23_ndmi",
+        "n_cells": 10015,
+        "auxiliary_r2": 0.9022076474221973,
+        "vif": 10.225748472554733
+      }
+    ],
+    "table2a_road_slope": [
+      {
+        "road_m": "≤500",
+        "slope_deg": "≤30",
+        "n_cells": 3967,
+        "core_n_cells": 12588,
+        "core_cell_share": 0.3151414045122339,
+        "mean_wc_tree_pct_fraction": 0.7781386767458868,
+        "years_19_23": 5,
+        "peak_fire_days_19_23": 2622,
+        "core_peak_fire_days_19_23": 8479,
+        "peak_fire_days_per_cell_year_19_23": 0.13219057222082178,
+        "density_ratio_vs_core_19_23": 0.9812565886989649,
+        "years_24_26": 3,
+        "peak_fire_days_24_26": 1581,
+        "core_peak_fire_days_24_26": 5292,
+        "peak_fire_days_per_cell_year_24_26": 0.13284597932946812,
+        "density_ratio_vs_core_24_26": 0.9479961382082452
+      },
+      {
+        "road_m": "≤500",
+        "slope_deg": ">30",
+        "n_cells": 305,
+        "core_n_cells": 12588,
+        "core_cell_share": 0.0242294248490626,
+        "mean_wc_tree_pct_fraction": 0.8522937331616496,
+        "years_19_23": 5,
+        "peak_fire_days_19_23": 242,
+        "core_peak_fire_days_19_23": 8479,
+        "peak_fire_days_per_cell_year_19_23": 0.15868852459016394,
+        "density_ratio_vs_core_19_23": 1.177952086060257,
+        "years_24_26": 3,
+        "peak_fire_days_24_26": 199,
+        "core_peak_fire_days_24_26": 5292,
+        "peak_fire_days_per_cell_year_24_26": 0.2174863387978142,
+        "density_ratio_vs_core_24_26": 1.551994349652429
+      },
+      {
+        "road_m": ">500",
+        "slope_deg": "≤30",
+        "n_cells": 2330,
+        "core_n_cells": 12588,
+        "core_cell_share": 0.18509691769939626,
+        "mean_wc_tree_pct_fraction": 0.8209454082534118,
+        "years_19_23": 5,
+        "peak_fire_days_19_23": 2089,
+        "core_peak_fire_days_19_23": 8479,
+        "peak_fire_days_per_cell_year_19_23": 0.17931330472103005,
+        "density_ratio_vs_core_19_23": 1.3310507606016786,
+        "years_24_26": 3,
+        "peak_fire_days_24_26": 1210,
+        "core_peak_fire_days_24_26": 5292,
+        "peak_fire_days_per_cell_year_24_26": 0.17310443490701002,
+        "density_ratio_vs_core_24_26": 1.2352826681459421
+      },
+      {
+        "road_m": ">500",
+        "slope_deg": ">30",
+        "n_cells": 623,
+        "core_n_cells": 12588,
+        "core_cell_share": 0.049491579281855734,
+        "mean_wc_tree_pct_fraction": 0.9096448259666452,
+        "years_19_23": 5,
+        "peak_fire_days_19_23": 708,
+        "core_peak_fire_days_19_23": 8479,
+        "peak_fire_days_per_cell_year_19_23": 0.22728731942215089,
+        "density_ratio_vs_core_19_23": 1.6871640387345417,
+        "years_24_26": 3,
+        "peak_fire_days_24_26": 503,
+        "core_peak_fire_days_24_26": 5292,
+        "peak_fire_days_per_cell_year_24_26": 0.2691278758694489,
+        "density_ratio_vs_core_24_26": 1.9205111686194007
+      }
+    ],
+    "table2b_partial_effects": [
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "elev_m",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": -0.024918416421379007,
+        "logistic_beta_log_odds_per_sd": -0.1315818649264078
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "elev_m_sq",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": -0.1200667219677116,
+        "logistic_beta_log_odds_per_sd": -0.23213038087999177
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "slope_deg",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": 0.09463766550439477,
+        "logistic_beta_log_odds_per_sd": 0.179246908085979
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "south_pct",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": 0.12938909517809274,
+        "logistic_beta_log_odds_per_sd": 0.2359270135418207
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "road_dist_m",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": 0.07243604568409015,
+        "logistic_beta_log_odds_per_sd": 0.15899137990118647
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "wc_tree_pct",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": 0.096263684000953,
+        "logistic_beta_log_odds_per_sd": 0.074361414558566
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "dw_tree_prob",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": 0.11185182540934856,
+        "logistic_beta_log_odds_per_sd": 0.24782023566745065
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "dw_built_prob",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": -0.17527535661655894,
+        "logistic_beta_log_odds_per_sd": -0.16782839903558286
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "19_23",
+        "predictor": "p19_23_ndmi",
+        "n_cells": 10015,
+        "burned_cells": 5057,
+        "poisson_beta_log_rate_per_sd": 0.13672223979994166,
+        "logistic_beta_log_odds_per_sd": 0.236565735663452
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "elev_m",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": -0.04132538896314971,
+        "logistic_beta_log_odds_per_sd": -0.08483870727178876
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "elev_m_sq",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": -0.10326134370534511,
+        "logistic_beta_log_odds_per_sd": -0.14748893129616106
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "slope_deg",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": 0.13862615569019704,
+        "logistic_beta_log_odds_per_sd": 0.18486107707337243
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "south_pct",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": 0.11320630120726081,
+        "logistic_beta_log_odds_per_sd": 0.16497258862803832
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "road_dist_m",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": 0.03569207945070292,
+        "logistic_beta_log_odds_per_sd": 0.03554576336236526
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "wc_tree_pct",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": 0.08023266651027822,
+        "logistic_beta_log_odds_per_sd": 0.05244919519112243
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "dw_tree_prob",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": -0.0069054498769894985,
+        "logistic_beta_log_odds_per_sd": 0.000718000950171604
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "dw_built_prob",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": -0.19876716883331386,
+        "logistic_beta_log_odds_per_sd": -0.2343042054948178
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "period": "24_26",
+        "predictor": "p19_23_ndmi",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "poisson_beta_log_rate_per_sd": 0.21874473900459798,
+        "logistic_beta_log_odds_per_sd": 0.37375301403235206
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "elev_m",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": -0.049241077178098336,
+        "logistic_beta_log_odds_per_sd": -0.18642732250968896
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "elev_m_sq",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": -0.1337575419936202,
+        "logistic_beta_log_odds_per_sd": -0.2904546914854573
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "slope_deg",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": 0.06969014037303613,
+        "logistic_beta_log_odds_per_sd": 0.16158490576987877
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "south_pct",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": 0.08972074285432283,
+        "logistic_beta_log_odds_per_sd": 0.1894925395075097
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "road_dist_m",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": 0.08213038628861336,
+        "logistic_beta_log_odds_per_sd": 0.1968545399064344
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "wc_tree_pct",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": 0.09341297850539747,
+        "logistic_beta_log_odds_per_sd": 0.14470904509365706
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "dw_tree_prob",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": -0.06906117515498304,
+        "logistic_beta_log_odds_per_sd": -0.11738522086539743
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "dw_built_prob",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": -0.16566149944010872,
+        "logistic_beta_log_odds_per_sd": -0.1879158434093197
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "19_23",
+        "predictor": "p19_23_ndmi",
+        "n_cells": 5378,
+        "burned_cells": 3289,
+        "poisson_beta_log_rate_per_sd": 0.11244618732698754,
+        "logistic_beta_log_odds_per_sd": 0.21047913643218094
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "elev_m",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": -0.06611738281504982,
+        "logistic_beta_log_odds_per_sd": -0.11266151157256137
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "elev_m_sq",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": -0.1416491046784252,
+        "logistic_beta_log_odds_per_sd": -0.1900565287018583
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "slope_deg",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": 0.12403213125511074,
+        "logistic_beta_log_odds_per_sd": 0.16914252960670853
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "south_pct",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": 0.06979613192224039,
+        "logistic_beta_log_odds_per_sd": 0.09966634560972577
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "road_dist_m",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": 0.057116778669917476,
+        "logistic_beta_log_odds_per_sd": 0.05255425243728623
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "wc_tree_pct",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": 0.06369597853016976,
+        "logistic_beta_log_odds_per_sd": 0.03521544632907111
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "dw_tree_prob",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": -0.039517665033684056,
+        "logistic_beta_log_odds_per_sd": -0.06960672995485316
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "dw_built_prob",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": -0.09926521577516283,
+        "logistic_beta_log_odds_per_sd": -0.14668248005227513
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "period": "24_26",
+        "predictor": "p19_23_ndmi",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "poisson_beta_log_rate_per_sd": 0.144059672447293,
+        "logistic_beta_log_odds_per_sd": 0.2822875900643806
+      }
+    ],
+    "table2c_recurrence": [
+      {
+        "outcome": "Burn years per cell",
+        "unit": "years (0–3)",
+        "n_cells": 10015,
+        "spearman_rho_with_road_dist_m": 0.13133658438380263
+      },
+      {
+        "outcome": "Detections per fire-day, burned cells",
+        "unit": "detections/fire-day",
+        "n_cells": 3764,
+        "spearman_rho_with_road_dist_m": 0.08989086724076449
+      }
+    ],
+    "table3_seasonal_auroc": [
+      {
+        "forest": "Tree-Dominated Land",
+        "season": "Post-Monsoon",
+        "season_start_mm_dd": "10-01",
+        "season_end_mm_dd": "12-31",
+        "n_cells": 10015,
+        "burned_cells": 295,
+        "burned_share": 0.02945581627558662,
+        "auroc_south_pct": 0.6792250819557788,
+        "auroc_p19_23_ndmi": 0.6191971821162028,
+        "auroc_p19_23_ndvi": 0.5943052939945594,
+        "auroc_wc_tree_pct": 0.6081448350421985,
+        "auroc_dw_tree_prob": 0.6171196903117808,
+        "auroc_slope_deg": 0.540466973564902,
+        "auroc_road_dist_m": 0.5692918671967636,
+        "auroc_elev_m": 0.6660692613517474
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "season": "Winter / Early-Spring",
+        "season_start_mm_dd": "01-01",
+        "season_end_mm_dd": "03-15",
+        "n_cells": 10015,
+        "burned_cells": 861,
+        "burned_share": 0.08597104343484772,
+        "auroc_south_pct": 0.6038846964205464,
+        "auroc_p19_23_ndmi": 0.4930766542909975,
+        "auroc_p19_23_ndvi": 0.492240402131853,
+        "auroc_wc_tree_pct": 0.5094139586484663,
+        "auroc_dw_tree_prob": 0.51852607480162,
+        "auroc_slope_deg": 0.500310026119082,
+        "auroc_road_dist_m": 0.5581963496216629,
+        "auroc_elev_m": 0.5284993111799466
+      },
+      {
+        "forest": "Tree-Dominated Land",
+        "season": "Peak Pre-Monsoon",
+        "season_start_mm_dd": "03-16",
+        "season_end_mm_dd": "06-15",
+        "n_cells": 10015,
+        "burned_cells": 3764,
+        "burned_share": 0.37583624563155266,
+        "auroc_south_pct": 0.5263592894212377,
+        "auroc_p19_23_ndmi": 0.6264397908874432,
+        "auroc_p19_23_ndvi": 0.6197997055858947,
+        "auroc_wc_tree_pct": 0.6176576041138413,
+        "auroc_dw_tree_prob": 0.614888780388124,
+        "auroc_slope_deg": 0.5866177245859578,
+        "auroc_road_dist_m": 0.5756910987759493,
+        "auroc_elev_m": 0.5297520515739799
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "season": "Post-Monsoon",
+        "season_start_mm_dd": "10-01",
+        "season_end_mm_dd": "12-31",
+        "n_cells": 5378,
+        "burned_cells": 211,
+        "burned_share": 0.0392339159538862,
+        "auroc_south_pct": 0.7088940294633186,
+        "auroc_p19_23_ndmi": 0.5541464837461947,
+        "auroc_p19_23_ndvi": 0.4967222723132676,
+        "auroc_wc_tree_pct": 0.5635008718287858,
+        "auroc_dw_tree_prob": 0.5222515838299379,
+        "auroc_slope_deg": 0.5237393337411957,
+        "auroc_road_dist_m": 0.5416203082449046,
+        "auroc_elev_m": 0.6224197124111547
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "season": "Winter / Early-Spring",
+        "season_start_mm_dd": "01-01",
+        "season_end_mm_dd": "03-15",
+        "n_cells": 5378,
+        "burned_cells": 498,
+        "burned_share": 0.092599479360357,
+        "auroc_south_pct": 0.6277028194746198,
+        "auroc_p19_23_ndmi": 0.45758649351504377,
+        "auroc_p19_23_ndvi": 0.4357314503917309,
+        "auroc_wc_tree_pct": 0.49304554282704594,
+        "auroc_dw_tree_prob": 0.4627542958720126,
+        "auroc_slope_deg": 0.484371296662058,
+        "auroc_road_dist_m": 0.532618177628547,
+        "auroc_elev_m": 0.5290712028441635
+      },
+      {
+        "forest": "Dense-Canopy Forest",
+        "season": "Peak Pre-Monsoon",
+        "season_start_mm_dd": "03-16",
+        "season_end_mm_dd": "06-15",
+        "n_cells": 5378,
+        "burned_cells": 2427,
+        "burned_share": 0.45128300483451095,
+        "auroc_south_pct": 0.5259758447165536,
+        "auroc_p19_23_ndmi": 0.5766271432155783,
+        "auroc_p19_23_ndvi": 0.5554022946136994,
+        "auroc_wc_tree_pct": 0.5649500138018623,
+        "auroc_dw_tree_prob": 0.5487493362609758,
+        "auroc_slope_deg": 0.5685928816459248,
+        "auroc_road_dist_m": 0.5572244615633146,
+        "auroc_elev_m": 0.5087338491334288
+      }
+    ],
+    "table4_accessibility_sensitivity": [
+      {
+        "r_max_m": 250,
+        "s_max_deg": 20,
+        "accessible_cells": 732,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.058150619637750235,
+        "pine_cell_share": 0.10131487889273356,
+        "accessible_peak_fire_days_24_26": 242,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.04572940287226002,
+        "pine_peak_fire_day_share": 0.06928141998282279,
+        "density_ratio_vs_core": 0.7863957969344387
+      },
+      {
+        "r_max_m": 250,
+        "s_max_deg": 25,
+        "accessible_cells": 1783,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.14164283444550366,
+        "pine_cell_share": 0.24678200692041521,
+        "accessible_peak_fire_days_24_26": 599,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.11318972033257747,
+        "pine_peak_fire_day_share": 0.17148582880045807,
+        "density_ratio_vs_core": 0.7991206952027399
+      },
+      {
+        "r_max_m": 250,
+        "s_max_deg": 30,
+        "accessible_cells": 2439,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.19375595805529075,
+        "pine_cell_share": 0.33757785467128026,
+        "accessible_peak_fire_days_24_26": 887,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.16761148904006046,
+        "pine_peak_fire_day_share": 0.25393644431720586,
+        "density_ratio_vs_core": 0.8650649545044203
+      },
+      {
+        "r_max_m": 500,
+        "s_max_deg": 20,
+        "accessible_cells": 1152,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.09151572926596759,
+        "pine_cell_share": 0.1594463667820069,
+        "accessible_peak_fire_days_24_26": 404,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.07634164777021919,
+        "pine_peak_fire_day_share": 0.11565989121099342,
+        "density_ratio_vs_core": 0.834191546989166
+      },
+      {
+        "r_max_m": 500,
+        "s_max_deg": 25,
+        "accessible_cells": 2848,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.22624721957419766,
+        "pine_cell_share": 0.39418685121107266,
+        "accessible_peak_fire_days_24_26": 1014,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.19160997732426305,
+        "pine_peak_fire_day_share": 0.29029487546521615,
+        "density_ratio_vs_core": 0.846905335167775
+      },
+      {
+        "r_max_m": 500,
+        "s_max_deg": 30,
+        "accessible_cells": 3967,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.3151414045122339,
+        "pine_cell_share": 0.5490657439446367,
+        "accessible_peak_fire_days_24_26": 1581,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.2987528344671202,
+        "pine_peak_fire_day_share": 0.45261952476381334,
+        "density_ratio_vs_core": 0.9479961382082452
+      },
+      {
+        "r_max_m": 1000,
+        "s_max_deg": 20,
+        "accessible_cells": 1550,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.12313314267556402,
+        "pine_cell_share": 0.21453287197231835,
+        "accessible_peak_fire_days_24_26": 565,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.10676492819349963,
+        "pine_peak_fire_day_share": 0.1617520755797309,
+        "density_ratio_vs_core": 0.8670689781288861
+      },
+      {
+        "r_max_m": 1000,
+        "s_max_deg": 25,
+        "accessible_cells": 3924,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.3117254528122021,
+        "pine_cell_share": 0.543114186851211,
+        "accessible_peak_fire_days_24_26": 1488,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.2811791383219955,
+        "pine_peak_fire_day_share": 0.4259948468365302,
+        "density_ratio_vs_core": 0.9020089177363096
+      },
+      {
+        "r_max_m": 1000,
+        "s_max_deg": 30,
+        "accessible_cells": 5543,
+        "core_n_cells": 12588,
+        "pine_n_cells": 7225,
+        "core_cell_share": 0.440340006355259,
+        "pine_cell_share": 0.7671972318339101,
+        "accessible_peak_fire_days_24_26": 2326,
+        "core_peak_fire_days_24_26": 5292,
+        "pine_peak_fire_days_24_26": 3493,
+        "core_peak_fire_day_share": 0.4395313681027967,
+        "pine_peak_fire_day_share": 0.6659032350415116,
+        "density_ratio_vs_core": 0.9981636048489996
+      }
+    ]
+  }
+}

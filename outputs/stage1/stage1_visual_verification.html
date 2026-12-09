@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7c22d72bfbc0082de4eb050eac050124 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_7c22d72bfbc0082de4eb050eac050124" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7c22d72bfbc0082de4eb050eac050124 = L.map(
+                "map_7c22d72bfbc0082de4eb050eac050124",
+                {
+                    center: [29.690388521785906, 79.50424388903404],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_cdd0115bac0b48959861a22c0da05c8d = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=s\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Google Satellite",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_cdd0115bac0b48959861a22c0da05c8d.addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+            var circle_marker_788268cd0ac6f3b11fa5f41ece70f0ad = L.circleMarker(
+                [29.771605, 79.642322],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_1e991f176ecf516652c4fc9ffaf1a776 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63ffb126b2d876f534ccbdccc1d101ea = $(`<div id="html_63ffb126b2d876f534ccbdccc1d101ea" style="width: 100.0%; height: 100.0%;">ALM_09301 | Elev: 1582 m | Slope: 22.9° | Road: 1356 m | WC Tree: 90.04% | Peak fire-days 19-23: 6, 24-26: 2</div>`)[0];
+                popup_1e991f176ecf516652c4fc9ffaf1a776.setContent(html_63ffb126b2d876f534ccbdccc1d101ea);
+            
+        
+
+        circle_marker_788268cd0ac6f3b11fa5f41ece70f0ad.bindPopup(popup_1e991f176ecf516652c4fc9ffaf1a776)
+        ;
+
+        
+    
+    
+            var circle_marker_d6a2da151a5283debc6a776ec1f6d34e = L.circleMarker(
+                [29.58567, 79.185416],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_47265d4d9996b6c1a052251ca2d564f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e67ede382cddc0b81dc5bc6f14796ae = $(`<div id="html_7e67ede382cddc0b81dc5bc6f14796ae" style="width: 100.0%; height: 100.0%;">ALM_03086 | Elev: 1571 m | Slope: 24.8° | Road: 471 m | WC Tree: 93.76% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_47265d4d9996b6c1a052251ca2d564f1.setContent(html_7e67ede382cddc0b81dc5bc6f14796ae);
+            
+        
+
+        circle_marker_d6a2da151a5283debc6a776ec1f6d34e.bindPopup(popup_47265d4d9996b6c1a052251ca2d564f1)
+        ;
+
+        
+    
+    
+            var circle_marker_5ff70df79fe908968642ed885729486b = L.circleMarker(
+                [29.622857, 79.267366],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_191efc93c4481974801248e892173084 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d682cd4f185dc21019dc8d5a294b7128 = $(`<div id="html_d682cd4f185dc21019dc8d5a294b7128" style="width: 100.0%; height: 100.0%;">ALM_04509 | Elev: 1279 m | Slope: 22.6° | Road: 490 m | WC Tree: 83.64% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_191efc93c4481974801248e892173084.setContent(html_d682cd4f185dc21019dc8d5a294b7128);
+            
+        
+
+        circle_marker_5ff70df79fe908968642ed885729486b.bindPopup(popup_191efc93c4481974801248e892173084)
+        ;
+
+        
+    
+    
+            var circle_marker_51864ee913efc20d029c3782c629984f = L.circleMarker(
+                [29.644655, 79.210182],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_e9e98212ca1e3c15b8e7af26b169182f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c1b594e755efcf1c227c7ff2afc47bee = $(`<div id="html_c1b594e755efcf1c227c7ff2afc47bee" style="width: 100.0%; height: 100.0%;">ALM_05368 | Elev: 1002 m | Slope: 30.1° | Road: 238 m | WC Tree: 99.28% | Peak fire-days 19-23: 5, 24-26: 0</div>`)[0];
+                popup_e9e98212ca1e3c15b8e7af26b169182f.setContent(html_c1b594e755efcf1c227c7ff2afc47bee);
+            
+        
+
+        circle_marker_51864ee913efc20d029c3782c629984f.bindPopup(popup_e9e98212ca1e3c15b8e7af26b169182f)
+        ;
+
+        
+    
+    
+            var circle_marker_77a2876569925d49470c771299b565df = L.circleMarker(
+                [29.65503, 79.313301],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_9b54494f4f6297d4c431105bf791c9fb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_18f68195e478ffad6aa88aef186024d4 = $(`<div id="html_18f68195e478ffad6aa88aef186024d4" style="width: 100.0%; height: 100.0%;">ALM_05732 | Elev: 1558 m | Slope: 14.6° | Road: 339 m | WC Tree: 99.52% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_9b54494f4f6297d4c431105bf791c9fb.setContent(html_18f68195e478ffad6aa88aef186024d4);
+            
+        
+
+        circle_marker_77a2876569925d49470c771299b565df.bindPopup(popup_9b54494f4f6297d4c431105bf791c9fb)
+        ;
+
+        
+    
+    
+            var circle_marker_bbe279d82d657ad0e93154286fafd9aa = L.circleMarker(
+                [29.655096, 79.318466],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_aafda6526d302243610d4cbf12047a7b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5345e10779484f31fe36bea713d430da = $(`<div id="html_5345e10779484f31fe36bea713d430da" style="width: 100.0%; height: 100.0%;">ALM_05733 | Elev: 1611 m | Slope: 19.5° | Road: 171 m | WC Tree: 100.00% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_aafda6526d302243610d4cbf12047a7b.setContent(html_5345e10779484f31fe36bea713d430da);
+            
+        
+
+        circle_marker_bbe279d82d657ad0e93154286fafd9aa.bindPopup(popup_aafda6526d302243610d4cbf12047a7b)
+        ;
+
+        
+    
+    
+            var circle_marker_8c796328f7dff2b7dfa5c133eb7fe1dd = L.circleMarker(
+                [29.69905, 79.607124],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_2b687307f107141d92d784bd384045ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ed1346e6c33ff40ef55e01b664e55a73 = $(`<div id="html_ed1346e6c33ff40ef55e01b664e55a73" style="width: 100.0%; height: 100.0%;">ALM_07281 | Elev: 1613 m | Slope: 20.3° | Road: 232 m | WC Tree: 98.92% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_2b687307f107141d92d784bd384045ea.setContent(html_ed1346e6c33ff40ef55e01b664e55a73);
+            
+        
+
+        circle_marker_8c796328f7dff2b7dfa5c133eb7fe1dd.bindPopup(popup_2b687307f107141d92d784bd384045ea)
+        ;
+
+        
+    
+    
+            var circle_marker_3f3a5e36410393f5d7c2e6a2741540b3 = L.circleMarker(
+                [29.712028, 79.188316],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_285a3873df7f343239ddb9038049cb7e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d2e7fd2ce79a37f8b2f89c9513d0adbe = $(`<div id="html_d2e7fd2ce79a37f8b2f89c9513d0adbe" style="width: 100.0%; height: 100.0%;">ALM_07795 | Elev: 1307 m | Slope: 27.1° | Road: 262 m | WC Tree: 97.36% | Peak fire-days 19-23: 5, 24-26: 0</div>`)[0];
+                popup_285a3873df7f343239ddb9038049cb7e.setContent(html_d2e7fd2ce79a37f8b2f89c9513d0adbe);
+            
+        
+
+        circle_marker_3f3a5e36410393f5d7c2e6a2741540b3.bindPopup(popup_285a3873df7f343239ddb9038049cb7e)
+        ;
+
+        
+    
+    
+            var circle_marker_b1979be67c012d17144f8c68fe84eff7 = L.circleMarker(
+                [29.721049, 79.188154],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_ae7fd1a2baac294a8d074813ad15fe99 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5d7dd19e372725d8fffb927910832c9f = $(`<div id="html_5d7dd19e372725d8fffb927910832c9f" style="width: 100.0%; height: 100.0%;">ALM_08037 | Elev: 1356 m | Slope: 27.6° | Road: 554 m | WC Tree: 100.00% | Peak fire-days 19-23: 5, 24-26: 0</div>`)[0];
+                popup_ae7fd1a2baac294a8d074813ad15fe99.setContent(html_5d7dd19e372725d8fffb927910832c9f);
+            
+        
+
+        circle_marker_b1979be67c012d17144f8c68fe84eff7.bindPopup(popup_ae7fd1a2baac294a8d074813ad15fe99)
+        ;
+
+        
+    
+    
+            var circle_marker_d1912cbd2bcf776620d656b37a462c86 = L.circleMarker(
+                [29.739541, 79.596225],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_568f71f76e1dd2c7ab55c4994e682a6b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7b52aab1d463f32d91456baa69a34e80 = $(`<div id="html_7b52aab1d463f32d91456baa69a34e80" style="width: 100.0%; height: 100.0%;">ALM_08476 | Elev: 1572 m | Slope: 24.2° | Road: 251 m | WC Tree: 78.48% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_568f71f76e1dd2c7ab55c4994e682a6b.setContent(html_7b52aab1d463f32d91456baa69a34e80);
+            
+        
+
+        circle_marker_d1912cbd2bcf776620d656b37a462c86.bindPopup(popup_568f71f76e1dd2c7ab55c4994e682a6b)
+        ;
+
+        
+    
+    
+            var circle_marker_a02d8319784c64915e49cf9eda878a3f = L.circleMarker(
+                [29.744161, 79.6065],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_5d7b24da7866bdf3313ffda8f3b84a41 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4898cb1158f13ab9c7d6b329bebef45 = $(`<div id="html_c4898cb1158f13ab9c7d6b329bebef45" style="width: 100.0%; height: 100.0%;">ALM_08596 | Elev: 1762 m | Slope: 26.4° | Road: 1117 m | WC Tree: 99.28% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_5d7b24da7866bdf3313ffda8f3b84a41.setContent(html_c4898cb1158f13ab9c7d6b329bebef45);
+            
+        
+
+        circle_marker_a02d8319784c64915e49cf9eda878a3f.bindPopup(popup_5d7b24da7866bdf3313ffda8f3b84a41)
+        ;
+
+        
+    
+    
+            var circle_marker_9834a7e992509815b0ea19de940a3d9e = L.circleMarker(
+                [29.767147, 79.647553],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_4feee9e638d6f922a02b0dd779b1606d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_342e35583635dde8dd88a199359ea753 = $(`<div id="html_342e35583635dde8dd88a199359ea753" style="width: 100.0%; height: 100.0%;">ALM_09188 | Elev: 1630 m | Slope: 22.3° | Road: 997 m | WC Tree: 89.20% | Peak fire-days 19-23: 5, 24-26: 0</div>`)[0];
+                popup_4feee9e638d6f922a02b0dd779b1606d.setContent(html_342e35583635dde8dd88a199359ea753);
+            
+        
+
+        circle_marker_9834a7e992509815b0ea19de940a3d9e.bindPopup(popup_4feee9e638d6f922a02b0dd779b1606d)
+        ;
+
+        
+    
+    
+            var circle_marker_fadf72356aad25b68b1a8609754010fd = L.circleMarker(
+                [29.785453, 79.673169],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_78fb9d1093a2208c2b570261f49c18a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ee4a3a02538c201adceab055bcce250 = $(`<div id="html_7ee4a3a02538c201adceab055bcce250" style="width: 100.0%; height: 100.0%;">ALM_09644 | Elev: 1601 m | Slope: 24.7° | Road: 892 m | WC Tree: 90.88% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_78fb9d1093a2208c2b570261f49c18a4.setContent(html_7ee4a3a02538c201adceab055bcce250);
+            
+        
+
+        circle_marker_fadf72356aad25b68b1a8609754010fd.bindPopup(popup_78fb9d1093a2208c2b570261f49c18a4)
+        ;
+
+        
+    
+    
+            var circle_marker_dd1eb2a0638be94ffe2a363b9468a6e1 = L.circleMarker(
+                [29.83247, 79.434514],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_f27ac3f1ebb6b7c8d8e1a7f7718ae31c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81f4c5848f585ff5cb392e0e18055789 = $(`<div id="html_81f4c5848f585ff5cb392e0e18055789" style="width: 100.0%; height: 100.0%;">ALM_10851 | Elev: 1666 m | Slope: 31.8° | Road: 1135 m | WC Tree: 100.00% | Peak fire-days 19-23: 5, 24-26: 0</div>`)[0];
+                popup_f27ac3f1ebb6b7c8d8e1a7f7718ae31c.setContent(html_81f4c5848f585ff5cb392e0e18055789);
+            
+        
+
+        circle_marker_dd1eb2a0638be94ffe2a363b9468a6e1.bindPopup(popup_f27ac3f1ebb6b7c8d8e1a7f7718ae31c)
+        ;
+
+        
+    
+    
+            var circle_marker_f8d18b6e225c276bf8b4853beacc4b4b = L.circleMarker(
+                [29.8591, 79.397868],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_07b16de3323e7ce2bb8874fedf0d10ab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c10aff4a37ee048c14fe3d627ea01177 = $(`<div id="html_c10aff4a37ee048c14fe3d627ea01177" style="width: 100.0%; height: 100.0%;">ALM_11471 | Elev: 1692 m | Slope: 34.1° | Road: 2211 m | WC Tree: 99.64% | Peak fire-days 19-23: 5, 24-26: 1</div>`)[0];
+                popup_07b16de3323e7ce2bb8874fedf0d10ab.setContent(html_c10aff4a37ee048c14fe3d627ea01177);
+            
+        
+
+        circle_marker_f8d18b6e225c276bf8b4853beacc4b4b.bindPopup(popup_07b16de3323e7ce2bb8874fedf0d10ab)
+        ;
+
+        
+    
+    
+            var circle_marker_f251fd5f099cd2c86f7e7a31d8d07b09 = L.circleMarker(
+                [29.430501, 79.832439],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_32ff49b453e9df79a69ae50c4d7ea99f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0db62bfebfae72a40844a1fd207937d2 = $(`<div id="html_0db62bfebfae72a40844a1fd207937d2" style="width: 100.0%; height: 100.0%;">ALM_00010 | Elev: 1619 m | Slope: 29.0° | Road: 804 m | WC Tree: 94.96% | Peak fire-days 19-23: 4, 24-26: 0</div>`)[0];
+                popup_32ff49b453e9df79a69ae50c4d7ea99f.setContent(html_0db62bfebfae72a40844a1fd207937d2);
+            
+        
+
+        circle_marker_f251fd5f099cd2c86f7e7a31d8d07b09.bindPopup(popup_32ff49b453e9df79a69ae50c4d7ea99f)
+        ;
+
+        
+    
+    
+            var circle_marker_9a5c65bee8dc9e741cebeb4e7a325726 = L.circleMarker(
+                [29.526901, 80.03771],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_a08621613cfbbf87e04ea4645541aa10 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fb262c68f51bccb0b9b248b3a1303b74 = $(`<div id="html_fb262c68f51bccb0b9b248b3a1303b74" style="width: 100.0%; height: 100.0%;">ALM_01125 | Elev: 1418 m | Slope: 23.0° | Road: 1594 m | WC Tree: 99.28% | Peak fire-days 19-23: 4, 24-26: 0</div>`)[0];
+                popup_a08621613cfbbf87e04ea4645541aa10.setContent(html_fb262c68f51bccb0b9b248b3a1303b74);
+            
+        
+
+        circle_marker_9a5c65bee8dc9e741cebeb4e7a325726.bindPopup(popup_a08621613cfbbf87e04ea4645541aa10)
+        ;
+
+        
+    
+    
+            var circle_marker_b1a27b4d67b8e0495ea805f81845081f = L.circleMarker(
+                [29.544406, 79.965299],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_e05ac024bad14e5ec62ff15817931f77 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_34dcc4bc8b816df75fbe056475974d4e = $(`<div id="html_34dcc4bc8b816df75fbe056475974d4e" style="width: 100.0%; height: 100.0%;">ALM_01550 | Elev: 1121 m | Slope: 34.0° | Road: 1029 m | WC Tree: 99.20% | Peak fire-days 19-23: 4, 24-26: 0</div>`)[0];
+                popup_e05ac024bad14e5ec62ff15817931f77.setContent(html_34dcc4bc8b816df75fbe056475974d4e);
+            
+        
+
+        circle_marker_b1a27b4d67b8e0495ea805f81845081f.bindPopup(popup_e05ac024bad14e5ec62ff15817931f77)
+        ;
+
+        
+    
+    
+            var circle_marker_3c9e8c3170a7e4c26f096c68c8ca8879 = L.circleMarker(
+                [29.547851, 79.836253],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_69e9652aa4a7b406dfb97caae8c6934a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7555f1a904688fa13f4f3269edcb89a6 = $(`<div id="html_7555f1a904688fa13f4f3269edcb89a6" style="width: 100.0%; height: 100.0%;">ALM_01658 | Elev: 1655 m | Slope: 30.4° | Road: 911 m | WC Tree: 86.92% | Peak fire-days 19-23: 4, 24-26: 0</div>`)[0];
+                popup_69e9652aa4a7b406dfb97caae8c6934a.setContent(html_7555f1a904688fa13f4f3269edcb89a6);
+            
+        
+
+        circle_marker_3c9e8c3170a7e4c26f096c68c8ca8879.bindPopup(popup_69e9652aa4a7b406dfb97caae8c6934a)
+        ;
+
+        
+    
+    
+            var circle_marker_27339b9a8d14ce285433527524751a10 = L.circleMarker(
+                [29.572765, 79.232095],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_39b0fa30d8603ab58f304405d930bb03 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fba805476c393f90bffd3c74091f33d5 = $(`<div id="html_fba805476c393f90bffd3c74091f33d5" style="width: 100.0%; height: 100.0%;">ALM_02602 | Elev: 1399 m | Slope: 27.5° | Road: 479 m | WC Tree: 92.08% | Peak fire-days 19-23: 4, 24-26: 0</div>`)[0];
+                popup_39b0fa30d8603ab58f304405d930bb03.setContent(html_fba805476c393f90bffd3c74091f33d5);
+            
+        
+
+        circle_marker_27339b9a8d14ce285433527524751a10.bindPopup(popup_39b0fa30d8603ab58f304405d930bb03)
+        ;
+
+        
+    
+    
+            var circle_marker_0d63ddbfb6f6f1211c4d071ba6100af5 = L.circleMarker(
+                [29.578339, 79.717181],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_e62b199cefb666b2be398978c0cd2c43 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b870d9a78a1563c6af2599970d29ba46 = $(`<div id="html_b870d9a78a1563c6af2599970d29ba46" style="width: 100.0%; height: 100.0%;">ALM_02676 | Elev: 1586 m | Slope: 27.2° | Road: 651 m | WC Tree: 100.00% | Peak fire-days 19-23: 4, 24-26: 0</div>`)[0];
+                popup_e62b199cefb666b2be398978c0cd2c43.setContent(html_b870d9a78a1563c6af2599970d29ba46);
+            
+        
+
+        circle_marker_0d63ddbfb6f6f1211c4d071ba6100af5.bindPopup(popup_e62b199cefb666b2be398978c0cd2c43)
+        ;
+
+        
+    
+    
+            var circle_marker_aab7bcc5c97256f3857af02a391aaf4f = L.circleMarker(
+                [29.589484, 79.959677],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_27eaccb10b6edde2e994ba1174ed8fa2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bacc32ba4e33c961daa71b937a469e6f = $(`<div id="html_bacc32ba4e33c961daa71b937a469e6f" style="width: 100.0%; height: 100.0%;">ALM_03049 | Elev: 1332 m | Slope: 33.9° | Road: 652 m | WC Tree: 69.28% | Peak fire-days 19-23: 4, 24-26: 2</div>`)[0];
+                popup_27eaccb10b6edde2e994ba1174ed8fa2.setContent(html_bacc32ba4e33c961daa71b937a469e6f);
+            
+        
+
+        circle_marker_aab7bcc5c97256f3857af02a391aaf4f.bindPopup(popup_27eaccb10b6edde2e994ba1174ed8fa2)
+        ;
+
+        
+    
+    
+            var circle_marker_2c0badb4d047a4d79864dd7140b53785 = L.circleMarker(
+                [29.589525, 79.964839],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_d55b91b5cf7b544ea888564deedb3a39 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_214985a22688f620671d8fbd14a58973 = $(`<div id="html_214985a22688f620671d8fbd14a58973" style="width: 100.0%; height: 100.0%;">ALM_03050 | Elev: 1435 m | Slope: 29.0° | Road: 460 m | WC Tree: 91.00% | Peak fire-days 19-23: 4, 24-26: 3</div>`)[0];
+                popup_d55b91b5cf7b544ea888564deedb3a39.setContent(html_214985a22688f620671d8fbd14a58973);
+            
+        
+
+        circle_marker_2c0badb4d047a4d79864dd7140b53785.bindPopup(popup_d55b91b5cf7b544ea888564deedb3a39)
+        ;
+
+        
+    
+    
+            var circle_marker_8be04a5bd3ee9423aa52c0ff065bc0dd = L.circleMarker(
+                [29.590109, 79.180175],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_0f2526caccfd02d50da62e16b08c008f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d962b5c76a90157bf968a2431a8ccd2d = $(`<div id="html_d962b5c76a90157bf968a2431a8ccd2d" style="width: 100.0%; height: 100.0%;">ALM_03257 | Elev: 1432 m | Slope: 27.6° | Road: 268 m | WC Tree: 91.00% | Peak fire-days 19-23: 4, 24-26: 4</div>`)[0];
+                popup_0f2526caccfd02d50da62e16b08c008f.setContent(html_d962b5c76a90157bf968a2431a8ccd2d);
+            
+        
+
+        circle_marker_8be04a5bd3ee9423aa52c0ff065bc0dd.bindPopup(popup_0f2526caccfd02d50da62e16b08c008f)
+        ;
+
+        
+    
+    
+            var circle_marker_7df0b9127176b5358b52bf12bddd0cf8 = L.circleMarker(
+                [29.598328, 79.474282],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_7c22d72bfbc0082de4eb050eac050124);
+        
+    
+        var popup_c3e026faf55826ea7f18b5c8dadfcb1a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f4c6fb12dd1f2ecfb522507da8a304db = $(`<div id="html_f4c6fb12dd1f2ecfb522507da8a304db" style="width: 100.0%; height: 100.0%;">ALM_03479 | Elev: 1798 m | Slope: 23.2° | Road: 138 m | WC Tree: 96.56% | Peak fire-days 19-23: 4, 24-26: 0</div>`)[0];
+                popup_c3e026faf55826ea7f18b5c8dadfcb1a.setContent(html_f4c6fb12dd1f2ecfb522507da8a304db);
+            
+        
+
+        circle_marker_7df0b9127176b5358b52bf12bddd0cf8.bindPopup(popup_c3e026faf55826ea7f18b5c8dadfcb1a)
+        ;
+
+        
+    
+</script>
+</html>

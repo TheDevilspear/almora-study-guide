@@ -1,0 +1,48 @@
+====================================================================
+STAGE 1 DATA QUALITY AUDIT REPORT — ALMORA 500m UTM 44N GRID
+====================================================================
+0. Boundary Source: FAO/GAUL/2025/level2
+1. Grid Cells: 13013 total touching Almora | 12588 core (>=50% inside)
+2. Sentinel-2 L2A pre-fire (DOY 15-74) scene counts (2018-2026):
+   {2018: 16, 2019: 36, 2020: 36, 2021: 36, 2022: 36, 2023: 36, 2024: 36, 2025: 36, 2026: 36}
+3. Missing values (% of core cells):
+   - p19_23_ndvi           : 0.00% NA
+   - p19_23_ndmi           : 0.00% NA
+   - p24_26_ndvi           : 0.00% NA
+   - p24_26_ndmi           : 0.00% NA
+   - dw_tree_prob          : 0.00% NA
+   - dw_crop_prob          : 0.00% NA
+   - dw_shrub_prob         : 0.00% NA
+   - wc_tree_pct           : 0.00% NA
+   - elev_m                : 0.00% NA
+   - slope_deg             : 0.00% NA
+   - south_pct             : 0.00% NA
+   - road_dist_m           : 0.00% NA
+   - drive_or_track_dist_m : 0.00% NA
+4. Tree-mask cross-check on core cells (DW 2019-23 vs ESA WorldCover 2021 r): 0.878
+5. Core cell counts by ecological & accessibility filters:
+   - Forested (DW tree>=0.50, crop<0.25):              5378 ( 42.7%)
+   - Mid-elev chir-pine belt (1000-1800m forested):    3713 ( 29.5%)
+   - Accessible pine (public road<=500m, slope<=30°):  1727 ( 13.7%)
+   - Accessible pine (road/track<=500m, slope<=30°):   1763 ( 14.0%)
+6. OSM Road Network Diagnostic:
+   - Drivable public roads: 9931.1 km | Forest tracks: 226.7 km
+   - Top drive classes (km): {'unclassified': 3634.2, 'tertiary': 3201.5, 'primary': 1224.3, 'trunk': 839.9, "['tertiary', 'unclassified']": 499.7, 'secondary': 270.4, 'residential': 111.7, "['unclassified', 'secondary']": 71.0}
+   - road_dist_m (core): median=365m, 90th=1285m
+   - drive_or_track_dist_m (core): median=347m, 90th=1233m
+7. NASA FIRMS VIIRS 375m Audit:
+   - Inside Almora raw: 29842 | Non-veg dropped (TYPE!=0): 0 | NRT (TYPE=NaN): 5 | Low-conf dropped: 3380
+   - Clean points by year (all years): {2018: 2692, 2019: 3856, 2020: 1147, 2021: 4230, 2022: 3818, 2023: 1525, 2024: 5228, 2025: 1303, 2026: 2663}
+   - Clean points by year & satellite: {2018: {'N20': 1095, 'SNPP': 1597}, 2019: {'N20': 1905, 'SNPP': 1951}, 2020: {'N20': 550, 'SNPP': 597}, 2021: {'N20': 2129, 'SNPP': 2101}, 2022: {'N20': 1875, 'SNPP': 1943}, 2023: {'N20': 777, 'SNPP': 748}, 2024: {'N20': 2667, 'SNPP': 2561}, 2025: {'N20': 665, 'SNPP': 638}, 2026: {'N20': 1432, 'SNPP': 1231}}
+   - Core cells total detections: 14507 (19-23) | 9142 (24-26)
+   - Core cells total fire-days:  11171 (19-23, 2234.2/yr) | 7035 (24-26, 2345.0/yr)
+   - Fire-day distribution across land classes (checking farm-fire contamination):
+     * Forested                     :  60.4% (19-23) |  57.7% (24-26)
+     * Pine Belt (1000-1800m)       :  43.0% (19-23) |  41.5% (24-26)
+     * Accessible Pine (Road)       :  16.9% (19-23) |  16.1% (24-26)
+     * Accessible Pine (Road/Track) :  17.3% (19-23) |  16.2% (24-26)
+     * Non-Forest / Crops (core)    :  39.6% (19-23) |  42.3% (24-26)
+--------------------------------------------------------------------
+Saved CSV:  outputs/stage1/almora_500m_master.csv
+Saved GPKG: outputs/stage1/almora_500m_grid.gpkg
+Saved Map:  outputs/stage1/stage1_visual_verification.html

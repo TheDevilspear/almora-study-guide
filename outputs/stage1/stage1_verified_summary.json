@@ -1,0 +1,664 @@
+{
+  "stage": "1 v1.1",
+  "verification_status": "PASS",
+  "sources": [
+    "almora_500m_master.csv",
+    "almora_500m_grid.gpkg",
+    "cache/s2_yearly_counts.json",
+    "cache/almora_boundary.geojson",
+    "cache/osm_drive_edges.gpkg",
+    "cache/osm_track_edges.gpkg",
+    "cache/gee_tiles/*.csv"
+  ],
+  "definitions": {
+    "periods": {
+      "19_23": "2019–2023",
+      "24_26": "2024–2026"
+    },
+    "peak": "Mar 16–Jun 15 inclusive",
+    "offseason": "All dates outside peak",
+    "fire_day": "One unique cell and acquisition date with a cleaned FIRMS detection",
+    "core_area_km2": "Nominal area: core cells × 0.25 km² per cell; no clipping to district",
+    "excluded_sliver_cells": "Non-core rows with missing GEE predictors retained in both products",
+    "fire_day_share": "Fraction of all core fire-days in the same period and season (0–1)",
+    "core_cell_share": "Fraction of all core cells (0–1)",
+    "density_ratio": "Mask fire-day share divided by mask core-cell share (dimensionless)",
+    "inaccessible_to_accessible": "Inaccessible density ratio divided by accessible density ratio (dimensionless)",
+    "spearman_rho": "Unitless correlation of average ranks on the stated mask and n cells",
+    "repeat_detection_reduction": "(Full detections − full fire-days) / full detections, all core cells"
+  },
+  "grid": {
+    "total_cells": 13013,
+    "core_cells": 12588,
+    "core_area_km2": 3147.0,
+    "nominal_cell_area_km2": 0.25,
+    "excluded_sliver_cells": 1,
+    "sliver_max_inside_frac_exclusive": 0.01,
+    "core_nonfinite_cells": 0,
+    "slivers": [
+      {
+        "cell_id": "ALM_00624",
+        "is_core_cell": false,
+        "inside_frac": 0.0,
+        "district_overlap_m2": 1.3634485331063835,
+        "analysis_pixel_area_m2": 900,
+        "missing_predictors": [
+          "p19_23_ndvi",
+          "p19_23_ndmi",
+          "p24_26_ndvi",
+          "p24_26_ndmi",
+          "dw_built_prob",
+          "dw_crop_prob",
+          "dw_shrub_prob",
+          "dw_tree_prob",
+          "wc_tree_pct",
+          "south_pct",
+          "elev_m",
+          "slope_deg"
+        ],
+        "missing_predictors_in_tile": 12,
+        "tile_id": "T_37_326"
+      }
+    ]
+  },
+  "sentinel2": {
+    "unit": "scenes",
+    "prefire_doy_inclusive": [
+      15,
+      74
+    ],
+    "yearly_counts": {
+      "2018": 16,
+      "2019": 36,
+      "2020": 36,
+      "2021": 36,
+      "2022": 36,
+      "2023": 36,
+      "2024": 36,
+      "2025": 36,
+      "2026": 36
+    }
+  },
+  "core_totals": {
+    "19_23": {
+      "full_detections": 14507,
+      "peak_detections": 11224,
+      "offseason_fire_days": 2692,
+      "full_fire_days": 11171,
+      "peak_fire_days": 8479
+    },
+    "24_26": {
+      "full_detections": 9142,
+      "peak_detections": 6988,
+      "offseason_fire_days": 1743,
+      "full_fire_days": 7035,
+      "peak_fire_days": 5292
+    }
+  },
+  "masks": {
+    "core": {
+      "label": "All core cells",
+      "cells": 12588,
+      "core_cells": 12588,
+      "core_cell_share": 1.0,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 11171,
+            "core_fire_days": 11171,
+            "fire_day_share": 1.0,
+            "density_ratio": 1.0
+          },
+          "peak": {
+            "fire_days": 8479,
+            "core_fire_days": 8479,
+            "fire_day_share": 1.0,
+            "density_ratio": 1.0
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 7035,
+            "core_fire_days": 7035,
+            "fire_day_share": 1.0,
+            "density_ratio": 1.0
+          },
+          "peak": {
+            "fire_days": 5292,
+            "core_fire_days": 5292,
+            "fire_day_share": 1.0,
+            "density_ratio": 1.0
+          }
+        }
+      }
+    },
+    "forest_primary": {
+      "label": "Tree-Dominated",
+      "cells": 10015,
+      "core_cells": 12588,
+      "core_cell_share": 0.7955989831585637,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 10111,
+            "core_fire_days": 11171,
+            "fire_day_share": 0.9051114492883359,
+            "density_ratio": 1.1376478206332075
+          },
+          "peak": {
+            "fire_days": 7807,
+            "core_fire_days": 8479,
+            "fire_day_share": 0.9207453709163816,
+            "density_ratio": 1.157298325421409
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 6204,
+            "core_fire_days": 7035,
+            "fire_day_share": 0.8818763326226012,
+            "density_ratio": 1.1084432626114133
+          },
+          "peak": {
+            "fire_days": 4841,
+            "core_fire_days": 5292,
+            "fire_day_share": 0.9147770219198791,
+            "density_ratio": 1.1497966202623502
+          }
+        }
+      }
+    },
+    "pine_primary": {
+      "label": "Tree-Dominated Pine",
+      "cells": 7225,
+      "core_cells": 12588,
+      "core_cell_share": 0.5739593263425484,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 7408,
+            "core_fire_days": 11171,
+            "fire_day_share": 0.6631456449735923,
+            "density_ratio": 1.1553878725159281
+          },
+          "peak": {
+            "fire_days": 5661,
+            "core_fire_days": 8479,
+            "fire_day_share": 0.6676494869678028,
+            "density_ratio": 1.1632348431765678
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 4570,
+            "core_fire_days": 7035,
+            "fire_day_share": 0.6496090973702914,
+            "density_ratio": 1.1318033657712427
+          },
+          "peak": {
+            "fire_days": 3493,
+            "core_fire_days": 5292,
+            "fire_day_share": 0.66005291005291,
+            "density_ratio": 1.1499994507606963
+          }
+        }
+      }
+    },
+    "accessible_pine_primary": {
+      "label": "Tree-Dominated Pine Accessible",
+      "cells": 3967,
+      "core_cells": 12588,
+      "core_cell_share": 0.3151414045122339,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 3427,
+            "core_fire_days": 11171,
+            "fire_day_share": 0.30677647480082354,
+            "density_ratio": 0.9734565830080077
+          },
+          "peak": {
+            "fire_days": 2622,
+            "core_fire_days": 8479,
+            "fire_day_share": 0.3092345795494752,
+            "density_ratio": 0.9812565886989649
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 2072,
+            "core_fire_days": 7035,
+            "fire_day_share": 0.2945273631840796,
+            "density_ratio": 0.9345879626320127
+          },
+          "peak": {
+            "fire_days": 1581,
+            "core_fire_days": 5292,
+            "fire_day_share": 0.2987528344671202,
+            "density_ratio": 0.9479961382082452
+          }
+        }
+      }
+    },
+    "inaccessible_pine_primary": {
+      "label": "Tree-Dominated Pine Inaccessible",
+      "cells": 3258,
+      "core_cells": 12588,
+      "core_cell_share": 0.2588179218303146,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 3981,
+            "core_fire_days": 11171,
+            "fire_day_share": 0.35636917017276876,
+            "density_ratio": 1.3769107164318026
+          },
+          "peak": {
+            "fire_days": 3039,
+            "core_fire_days": 8479,
+            "fire_day_share": 0.35841490741832766,
+            "density_ratio": 1.3848148724929124
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 2498,
+            "core_fire_days": 7035,
+            "fire_day_share": 0.3550817341862118,
+            "density_ratio": 1.371936424166984
+          },
+          "peak": {
+            "fire_days": 1912,
+            "core_fire_days": 5292,
+            "fire_day_share": 0.36130007558578986,
+            "density_ratio": 1.3959623546574347
+          }
+        }
+      }
+    },
+    "forest_dense": {
+      "label": "Dense-Canopy",
+      "cells": 5378,
+      "core_cells": 12588,
+      "core_cell_share": 0.42723228471560215,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 6747,
+            "core_fire_days": 11171,
+            "fire_day_share": 0.6039745770298093,
+            "density_ratio": 1.413691330541324
+          },
+          "peak": {
+            "fire_days": 5413,
+            "core_fire_days": 8479,
+            "fire_day_share": 0.6384007548059912,
+            "density_ratio": 1.494270863052774
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 4060,
+            "core_fire_days": 7035,
+            "fire_day_share": 0.5771144278606966,
+            "density_ratio": 1.3508212008014966
+          },
+          "peak": {
+            "fire_days": 3217,
+            "core_fire_days": 5292,
+            "fire_day_share": 0.6078987150415722,
+            "density_ratio": 1.4228763527228172
+          }
+        }
+      }
+    },
+    "pine_dense": {
+      "label": "Dense-Canopy Pine",
+      "cells": 3713,
+      "core_cells": 12588,
+      "core_cell_share": 0.29496345726088335,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 4799,
+            "core_fire_days": 11171,
+            "fire_day_share": 0.42959448572195863,
+            "density_ratio": 1.456432907694052
+          },
+          "peak": {
+            "fire_days": 3802,
+            "core_fire_days": 8479,
+            "fire_day_share": 0.4484019341903526,
+            "density_ratio": 1.520194868728295
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 2920,
+            "core_fire_days": 7035,
+            "fire_day_share": 0.4150675195451315,
+            "density_ratio": 1.4071828537662578
+          },
+          "peak": {
+            "fire_days": 2267,
+            "core_fire_days": 5292,
+            "fire_day_share": 0.4283824640967498,
+            "density_ratio": 1.4523238508079415
+          }
+        }
+      }
+    },
+    "accessible_pine_dense": {
+      "label": "Dense-Canopy Pine Accessible",
+      "cells": 1727,
+      "core_cells": 12588,
+      "core_cell_share": 0.13719415316174133,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 1891,
+            "core_fire_days": 11171,
+            "fire_day_share": 0.16927759376958196,
+            "density_ratio": 1.2338542851021992
+          },
+          "peak": {
+            "fire_days": 1501,
+            "core_fire_days": 8479,
+            "fire_day_share": 0.17702559264064158,
+            "density_ratio": 1.2903289867749834
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 1130,
+            "core_fire_days": 7035,
+            "fire_day_share": 0.16062544420753375,
+            "density_ratio": 1.1707892829672466
+          },
+          "peak": {
+            "fire_days": 865,
+            "core_fire_days": 5292,
+            "fire_day_share": 0.16345427059712775,
+            "density_ratio": 1.191408429806974
+          }
+        }
+      }
+    },
+    "inaccessible_pine_dense": {
+      "label": "Dense-Canopy Pine Inaccessible",
+      "cells": 1986,
+      "core_cells": 12588,
+      "core_cell_share": 0.15776930409914203,
+      "periods": {
+        "19_23": {
+          "full": {
+            "fire_days": 2908,
+            "core_fire_days": 11171,
+            "fire_day_share": 0.26031689195237667,
+            "density_ratio": 1.6499844088099285
+          },
+          "peak": {
+            "fire_days": 2301,
+            "core_fire_days": 8479,
+            "fire_day_share": 0.2713763415497111,
+            "density_ratio": 1.7200832766504346
+          }
+        },
+        "24_26": {
+          "full": {
+            "fire_days": 1790,
+            "core_fire_days": 7035,
+            "fire_day_share": 0.2544420753375977,
+            "density_ratio": 1.6127476557651965
+          },
+          "peak": {
+            "fire_days": 1402,
+            "core_fire_days": 5292,
+            "fire_day_share": 0.26492819349962204,
+            "density_ratio": 1.6792125376501725
+          }
+        }
+      }
+    }
+  },
+  "repeat_detection_reduction": {
+    "19_23": 0.22995795133383884,
+    "24_26": 0.2304747320061256
+  },
+  "land_cover": {
+    "denominator": "Core cells or the named core-cell subset; fractions are on a 0–1 scale",
+    "dw_tree_worldcover_pearson_r": 0.8784831124392405,
+    "core_max_dw_tree_prob": 0.7276028742753685,
+    "dense_canopy_mean_wc_tree_fraction": 0.9257618461909721,
+    "dw_tree_bin_0_35_to_below_0_50": {
+      "n_cells": 4219,
+      "mean_wc_tree_fraction": 0.6976279601310099,
+      "mean_dw_crop_probability": 0.0720210480891999
+    },
+    "worldcover_eligible_cells": 10044,
+    "tree_dominated_crop_excluded_cells": 29
+  },
+  "pine_inaccessible_to_accessible_density_ratio": {
+    "primary": {
+      "19_23": {
+        "full": 1.41445519036618,
+        "peak": 1.4112668270885396
+      },
+      "24_26": {
+        "full": 1.4679585860525084,
+        "peak": 1.4725401279543875
+      }
+    },
+    "dense": {
+      "19_23": {
+        "full": 1.3372603464867503,
+        "peak": 1.333057921103957
+      },
+      "24_26": {
+        "full": 1.377487545562299,
+        "peak": 1.4094348299367245
+      }
+    }
+  },
+  "osm": {
+    "unit": "km",
+    "method": "Unique undirected geometry inside strict Almora interior in EPSG:32644",
+    "drivable_roads_km": 3675.591527722617,
+    "forest_tracks_km": 173.38105485875124,
+    "combined_unique_km": 3848.972582581368
+  },
+  "seasonal_spearman": {
+    "primary": {
+      "mask": "is_forest_primary",
+      "n_cells": 10015,
+      "rho": {
+        "south_pct": {
+          "19_23": {
+            "offseason": 0.15730350250645195,
+            "peak": 0.06559329516589532
+          },
+          "24_26": {
+            "offseason": 0.13180234893365866,
+            "peak": 0.04652583338995573
+          }
+        },
+        "elev_m": {
+          "19_23": {
+            "offseason": 0.004567533868752558,
+            "peak": 0.08245520941111498
+          },
+          "24_26": {
+            "offseason": 0.07109650586597767,
+            "peak": 0.05551737986681524
+          }
+        },
+        "slope_deg": {
+          "19_23": {
+            "offseason": 0.08374765970349117,
+            "peak": 0.16723691984365324
+          },
+          "24_26": {
+            "offseason": 0.00729239111879484,
+            "peak": 0.1558119280507644
+          }
+        },
+        "road_dist_m": {
+          "19_23": {
+            "offseason": 0.07997795537108585,
+            "peak": 0.18093625596161367
+          },
+          "24_26": {
+            "offseason": 0.06583445939801949,
+            "peak": 0.1356682287198065
+          }
+        },
+        "drive_or_track_dist_m": {
+          "19_23": {
+            "offseason": 0.08545371392542954,
+            "peak": 0.18906102956734153
+          },
+          "24_26": {
+            "offseason": 0.0642799971201638,
+            "peak": 0.14013134033074456
+          }
+        },
+        "p19_23_ndmi": {
+          "19_23": {
+            "offseason": 0.0170255174701015,
+            "peak": 0.2887311156428119
+          },
+          "24_26": {
+            "offseason": 0.031770009338399616,
+            "peak": 0.22070382517212972
+          }
+        },
+        "p19_23_ndvi": {
+          "19_23": {
+            "offseason": 0.019468533583297427,
+            "peak": 0.26384732885763496
+          },
+          "24_26": {
+            "offseason": 0.022590741319412324,
+            "peak": 0.20979199224509676
+          }
+        },
+        "dw_tree_prob": {
+          "19_23": {
+            "offseason": 0.03309535890469481,
+            "peak": 0.27829777341482675
+          },
+          "24_26": {
+            "offseason": 0.051628359128298884,
+            "peak": 0.19966862674187905
+          }
+        },
+        "wc_tree_pct": {
+          "19_23": {
+            "offseason": 0.06049192318729219,
+            "peak": 0.27275735867144846
+          },
+          "24_26": {
+            "offseason": 0.03914315172360622,
+            "peak": 0.20745608669653348
+          }
+        }
+      }
+    },
+    "dense": {
+      "mask": "is_forest_dense",
+      "n_cells": 5378,
+      "rho": {
+        "south_pct": {
+          "19_23": {
+            "offseason": 0.18489852970300166,
+            "peak": 0.10657218292285367
+          },
+          "24_26": {
+            "offseason": 0.17564458697122878,
+            "peak": 0.04863812255032339
+          }
+        },
+        "elev_m": {
+          "19_23": {
+            "offseason": -0.014063492054494146,
+            "peak": 0.0368781735368271
+          },
+          "24_26": {
+            "offseason": 0.06487149850415551,
+            "peak": 0.022149263072899827
+          }
+        },
+        "slope_deg": {
+          "19_23": {
+            "offseason": 0.05304620057890245,
+            "peak": 0.15376880177527952
+          },
+          "24_26": {
+            "offseason": -0.007433887213669996,
+            "peak": 0.13257747542268422
+          }
+        },
+        "road_dist_m": {
+          "19_23": {
+            "offseason": 0.06130105114772692,
+            "peak": 0.15997157774491047
+          },
+          "24_26": {
+            "offseason": 0.03515043959871388,
+            "peak": 0.11095942072445039
+          }
+        },
+        "drive_or_track_dist_m": {
+          "19_23": {
+            "offseason": 0.0643790150150729,
+            "peak": 0.17056645727697242
+          },
+          "24_26": {
+            "offseason": 0.03517428519785113,
+            "peak": 0.12082377376555478
+          }
+        },
+        "p19_23_ndmi": {
+          "19_23": {
+            "offseason": -0.03382905638951686,
+            "peak": 0.1520385011080757
+          },
+          "24_26": {
+            "offseason": -0.01466969733646701,
+            "peak": 0.13714935791854524
+          }
+        },
+        "p19_23_ndvi": {
+          "19_23": {
+            "offseason": -0.06883907933063756,
+            "peak": 0.07894908850699224
+          },
+          "24_26": {
+            "offseason": -0.05528173837537535,
+            "peak": 0.10318969559388887
+          }
+        },
+        "dw_tree_prob": {
+          "19_23": {
+            "offseason": -0.059114602539757095,
+            "peak": 0.09717906925019196
+          },
+          "24_26": {
+            "offseason": -0.02156074543078794,
+            "peak": 0.08766277120948965
+          }
+        },
+        "wc_tree_pct": {
+          "19_23": {
+            "offseason": 0.03566621570380833,
+            "peak": 0.14541587756937777
+          },
+          "24_26": {
+            "offseason": 0.016450419108774986,
+            "peak": 0.12173170023478282
+          }
+        }
+      }
+    }
+  }
+}
