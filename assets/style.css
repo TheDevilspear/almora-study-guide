@@ -75,3 +75,19 @@ nav span{white-space:nowrap;flex:none}
 input[type=range]{padding:0}
 blockquote{margin:16px 0;padding-left:18px;border-left:4px solid var(--sea)}
 @media(min-width:960px){nav a{font-size:13.5px}}
+
+.terms{background:var(--mint);font-size:.93em}
+.primer{border-left:4px solid var(--sea);scroll-margin-top:90px}
+.primer summary{color:var(--sea)}
+.primer pre{overflow:auto;background:var(--bg);padding:14px;font-size:14px;white-space:pre;max-width:100%}
+.primer .scroll{margin-top:16px}
+.optics{margin:20px auto 0;max-width:540px}
+.optics svg{width:100%;height:auto}
+.optics label{display:block;margin:14px 0}
+.optics output{float:right;font-variant-numeric:tabular-nums}
+.optics input,#fieldQuery{display:block;width:100%;margin-top:6px;accent-color:var(--sea)}
+.pixels{display:grid;grid-template-columns:repeat(3,1fr);max-width:300px;margin:16px auto;gap:3px;text-align:center;font-variant-numeric:tabular-nums}
+.pixels span{padding:12px 0;border:1px solid var(--line);border-radius:5px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.94em}
+.field code{color:var(--sea);font-weight:700;overflow-wrap:anywhere}
+@media(max-width:650px){.field{grid-template-columns:1fr;gap:3px}}

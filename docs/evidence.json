@@ -1,5 +1,1028 @@
 {
   "source": "V5.3",
+  "beginner": {
+    "terms": {
+      "1": [
+        [
+          "Cell",
+          "A fixed square on the map."
+        ],
+        [
+          "Exposure",
+          "Recorded fire activity in the area of interest."
+        ],
+        [
+          "Biomass",
+          "The mass of plant material, here fallen pine needles."
+        ]
+      ],
+      "2": [
+        [
+          "Briquette",
+          "Compressed material used as fuel."
+        ],
+        [
+          "Yield",
+          "Material available per unit of land and time."
+        ]
+      ],
+      "3": [
+        [
+          "Band",
+          "A range of wavelengths measured by a sensor."
+        ],
+        [
+          "Raster",
+          "A grid of pixel values."
+        ],
+        [
+          "Vector",
+          "Points, lines or polygons with attached information."
+        ],
+        [
+          "CRS",
+          "The coordinate reference system tells you how to place numbers on Earth."
+        ]
+      ],
+      "4": [
+        [
+          "Mask",
+          "A yes or no rule for including a cell."
+        ],
+        [
+          "Proxy",
+          "An indirect clue, such as elevation for possible pine habitat."
+        ],
+        [
+          "Hectare",
+          "10,000 square metres."
+        ]
+      ],
+      "5": [
+        [
+          "Feature",
+          "An input used to make a prediction."
+        ],
+        [
+          "Target",
+          "The quantity a model learns to predict."
+        ],
+        [
+          "Leakage",
+          "Using information that would be unavailable for a valid prediction."
+        ]
+      ],
+      "6": [
+        [
+          "Baseline",
+          "A reference period or a simple comparison method, depending on context."
+        ],
+        [
+          "Boosting",
+          "Learning from earlier errors by adding small models in sequence."
+        ]
+      ],
+      "7": [
+        [
+          "Holdout",
+          "Data set aside for the final evaluation."
+        ],
+        [
+          "Calibration",
+          "Agreement between predicted and observed amounts."
+        ],
+        [
+          "Fold",
+          "A group held out in one round of validation."
+        ]
+      ],
+      "8": [
+        [
+          "Objective",
+          "The quantity a plan seeks to maximise or minimise."
+        ],
+        [
+          "Constraint",
+          "A limit every feasible plan must respect."
+        ],
+        [
+          "Solver",
+          "Software that searches for a feasible combination with a good objective value."
+        ]
+      ],
+      "9": [
+        [
+          "Hub",
+          "A site that receives material."
+        ],
+        [
+          "Capacity",
+          "How many tonnes a site can accept each year."
+        ],
+        [
+          "Haul",
+          "The road journey carrying a load."
+        ]
+      ],
+      "10": [
+        [
+          "Capture",
+          "The fraction of recorded days inside selected squares for a stated region."
+        ],
+        [
+          "Denominator",
+          "The total used as the basis of a fraction."
+        ]
+      ],
+      "11": [
+        [
+          "Interval",
+          "A range describing uncertainty under a specified method."
+        ],
+        [
+          "Scenario",
+          "A set of assumptions used to explore a possible plan."
+        ]
+      ],
+      "12": [
+        [
+          "Counterfactual",
+          "What would have happened without the intervention."
+        ],
+        [
+          "Confounder",
+          "A factor related to both the intervention and outcome."
+        ]
+      ],
+      "13": [
+        [
+          "CSV",
+          "A text table whose fields are separated by commas."
+        ],
+        [
+          "Join",
+          "Match records from different tables using a shared key."
+        ],
+        [
+          "Dictionary",
+          "A Python collection that retrieves values by name."
+        ]
+      ],
+      "14": [
+        [
+          "Viva",
+          "An oral examination where you explain and defend your choices."
+        ],
+        [
+          "Evidence",
+          "Observations or results that support a claim."
+        ]
+      ],
+      "15": [
+        [
+          "Unit",
+          "What a number measures, such as metres."
+        ],
+        [
+          "Rate",
+          "An amount per unit of exposure, such as days per cell per year."
+        ]
+      ],
+      "16": [
+        [
+          "Citation",
+          "A pointer to the source of a claim."
+        ],
+        [
+          "DOI",
+          "A persistent identifier for a publication or dataset."
+        ]
+      ]
+    },
+    "topics": {
+      "1": [
+        [
+          "First visit · follow one square",
+          "Imagine a spreadsheet laid over a map. Each row describes a 500 m square called a cell. Write ALM_01112 at the top of a page. Keep three columns for what we observed, what we predicted and what a crew might do.",
+          "Start with the two hills below. In chapters 2–4, find out what satellites can see and which squares crews might reach. In 5–7, predict how many dates will show fire activity and check the predictions against later years. In 8–10, spend a limited budget and trace your square to a plant. Use 11–13 to check the evidence and 14–16 to practise explaining it.",
+          "One fire-day means one cell with at least one qualifying detection on one date. If a satellite sees heat twice in the same square today and once tomorrow, record three detections and two fire-days."
+        ]
+      ],
+      "3": [
+        [
+          "From sunlight to a number",
+          "Sunlight strikes leaves. A sensor above Earth records light in wavelength ranges called bands. Processing corrects for the atmosphere to estimate surface reflectance, the fraction of incoming light the surface reflects. A pixel stores a value for one patch of ground.",
+          "Healthy leaves often absorb red light and reflect near-infrared light (NIR). Compare those bands for greenness (NDVI). Swap red for shortwave infrared (SWIR), which responds to water absorption, for a moisture indicator (NDMI). Neither index weighs dry needles.",
+          "Try these invented Sentinel-2 reflectances. B4 is red, B8 is NIR and B11 is SWIR. Subtract the two readings and divide by their sum. With B8 = 0.60 and B4 = 0.20, NDVI = 0.40 / 0.80 = 0.50. With B11 = 0.40, NDMI = 0.20 / 1.00 = 0.20.",
+          "Keep positive bands and Cloud Score+ cs ≥ 0.60 on days 15–74 of each year. Take the median index at each pixel across the period, then average within each square. An annual window ends on March 14 in leap years and March 15 otherwise. FIRMS uses heat observations in a separate stream."
+        ],
+        [
+          "Read three files before joining them",
+          "1 · FIRMS points. These invented CSV rows show the input format. Assume all three locations fall in the same cell, inside Almora. Type 0 means vegetation. A blank type also passes. Confidence n and h pass, l fails.",
+          {
+            "code": "latitude,longitude,acq_date,acq_time,confidence,type,frp\n29.5264,79.9706,2022-04-10,0520,n,0,1.4\n29.5264,79.9706,2022-04-10,0710,h,0,2.1\n29.5264,79.9706,2022-04-11,0530,l,0,0.5"
+          },
+          "Count before scrolling. Two observations survive because their acquisition times differ and both pass confidence screening. They share a date, so the target increases by one fire-day. FRP measures radiative power in megawatts.",
+          "2 · A raster is a rectangle of numbers. Here is a small invented red-band image before aggregation. Read rows from north to south. Each value represents a pixel’s reflectance.",
+          {
+            "pixels": [
+              [
+                "0.10",
+                "0.12",
+                "0.18"
+              ],
+              [
+                "0.14",
+                "0.20",
+                "0.16"
+              ],
+              [
+                "0.11",
+                "0.09",
+                "0.13"
+              ]
+            ]
+          },
+          "Compare that with real baseline NDVI from the master table, arranged geographically. Each value now represents a 500 m square. ALM_01112 is in the centre. The two grids illustrate different scales and quantities.",
+          {
+            "pixels": [
+              [
+                "0.69",
+                "0.654",
+                "0.584"
+              ],
+              [
+                "0.622",
+                "0.676",
+                "0.66"
+              ],
+              [
+                "0.613",
+                "0.623",
+                "0.616"
+              ]
+            ]
+          },
+          "3 · A road is an ordered line with attributes. Here is the first cached OpenStreetMap driving edge, after import into the project. Its road class and reference describe the line.",
+          [
+            [
+              "osmid",
+              "highway",
+              "ref",
+              "length (m per edge)"
+            ],
+            [
+              "[267392115, 244500700]",
+              "trunk",
+              "NH309A",
+              "2825.7238572377396"
+            ]
+          ],
+          "The first two vertices in UTM 44N metres, rounded to one decimal place, are (410507.6, 3266000.6) → (410530.1, 3265973.1). The stored length covers the whole edge. Measure from each cell centre to the closest point along the buffered road network. A later routing step follows connected roads to a hub."
+        ],
+        [
+          "Master CSV · every column",
+          "Read the value for ALM_00171 beside each field. Boolean means True or False. A fraction of 0.50 means half. A zero count means no qualifying detection was recorded. A missing measurement is unknown.",
+          "The suffix 19_23 covers five baseline years and 24_26 covers three evaluation years. The FIRMS record ends on 31 October 2026. Peak always means March 16 through June 15 inclusive. Keep later measurements, combined-period counts and later outcomes out of the predictor set. Even baseline fields must precede the target when building fire history.",
+          {
+            "fields": [
+              [
+                "Column",
+                "ALM_00171",
+                "Unit",
+                "Source",
+                "How to read it"
+              ],
+              [
+                "cell_id",
+                "ALM_00171",
+                "ID",
+                "Grid",
+                "Join this square across tables. Keep leading zeros."
+              ],
+              [
+                "utm_x",
+                "382750.0",
+                "m",
+                "UTM 44N",
+                "Locate the centre by its easting for distance calculations."
+              ],
+              [
+                "utm_y",
+                "3259750.0",
+                "m",
+                "UTM 44N",
+                "Locate the centre by its northing for distance calculations."
+              ],
+              [
+                "inside_frac",
+                "1.0",
+                "0–1",
+                "GAUL intersection",
+                "Share of the square inside Almora. Multiply by 100 for percent."
+              ],
+              [
+                "tile_id",
+                "T_38_325",
+                "ID",
+                "10 km grid",
+                "Keep neighbours together in spatial validation."
+              ],
+              [
+                "is_core_cell",
+                "True",
+                "Boolean",
+                "Boundary",
+                "Keep squares at least half inside Almora."
+              ],
+              [
+                "lon",
+                "79.790834",
+                "degrees",
+                "WGS84",
+                "Plot the centre’s longitude on a web map."
+              ],
+              [
+                "lat",
+                "29.461715",
+                "degrees",
+                "WGS84",
+                "Plot the centre’s latitude on a web map."
+              ],
+              [
+                "dw_built_prob",
+                "0.04968593335993071",
+                "0–1",
+                "Dynamic World 2019–23",
+                "Mean probability of built land. Check settlement influence."
+              ],
+              [
+                "dw_crop_prob",
+                "0.05393112726129719",
+                "0–1",
+                "Dynamic World 2019–23",
+                "Mean probability of crops. Exclude crop mixtures from the primary mask."
+              ],
+              [
+                "dw_shrub_prob",
+                "0.11030715893338272",
+                "0–1",
+                "Dynamic World 2019–23",
+                "Mean probability of shrub and scrub. Check mixed vegetation."
+              ],
+              [
+                "dw_tree_prob",
+                "0.5952027053395037",
+                "0–1",
+                "Dynamic World 2019–23",
+                "Mean probability of trees. Define the dense mask."
+              ],
+              [
+                "elev_m",
+                "1772.7898154814834",
+                "m",
+                "SRTM",
+                "Mean height above sea level for the pine belt."
+              ],
+              [
+                "p19_23_ndmi",
+                "0.15075461487648076",
+                "−1 to 1",
+                "Sentinel-2 2019–23",
+                "Cell mean of pre-peak median moisture index. Baseline."
+              ],
+              [
+                "p19_23_ndvi",
+                "0.6878393194472322",
+                "−1 to 1",
+                "Sentinel-2 2019–23",
+                "Cell mean of pre-peak median greenness index. Baseline."
+              ],
+              [
+                "p24_26_ndmi",
+                "0.12654551246390802",
+                "−1 to 1",
+                "Sentinel-2 2024–26",
+                "Cell mean of pre-peak median moisture index. Evaluation only."
+              ],
+              [
+                "p24_26_ndvi",
+                "0.6756947134936293",
+                "−1 to 1",
+                "Sentinel-2 2024–26",
+                "Cell mean of pre-peak median greenness index. Evaluation only."
+              ],
+              [
+                "slope_deg",
+                "27.693306792031933",
+                "degrees",
+                "SRTM",
+                "Mean steepness for access and clearing effort."
+              ],
+              [
+                "south_pct",
+                "0.0039953129191196155",
+                "0–1",
+                "SRTM",
+                "Share facing 135° through 225°. Describes solar exposure."
+              ],
+              [
+                "wc_tree_pct",
+                "0.993999971764573",
+                "0–1",
+                "WorldCover 2021",
+                "Share of pixels labelled trees for screening and supply."
+              ],
+              [
+                "fires_19_23",
+                "2.0",
+                "detections",
+                "FIRMS 2019–23 · all dates",
+                "Count qualifying observations, including repeat passes. Baseline."
+              ],
+              [
+                "fire_days_19_23",
+                "1.0",
+                "cell-days",
+                "FIRMS 2019–23 · all dates",
+                "Count distinct active dates. Baseline."
+              ],
+              [
+                "fire_days_per_yr_19_23",
+                "0.2",
+                "days/cell/year",
+                "FIRMS 2019–23 · all dates",
+                "Divide active dates by 5 years to compare rates. Baseline."
+              ],
+              [
+                "burn_years_19_23",
+                "1.0",
+                "years",
+                "FIRMS 2019–23 · all dates",
+                "Count years with activity to assess recurrence. Baseline."
+              ],
+              [
+                "frp_sum_19_23",
+                "1.07",
+                "MW",
+                "FIRMS 2019–23 · all dates",
+                "Sum sampled fire radiative power as a signal of activity. This does not measure energy. Baseline."
+              ],
+              [
+                "frp_max_19_23",
+                "0.55",
+                "MW",
+                "FIRMS 2019–23 · all dates",
+                "Identify the strongest observed signal. Baseline."
+              ],
+              [
+                "fires_24_26",
+                "1.0",
+                "detections",
+                "FIRMS 2024–26 · all dates",
+                "Count qualifying observations, including repeat passes. Evaluation only."
+              ],
+              [
+                "fire_days_24_26",
+                "1.0",
+                "cell-days",
+                "FIRMS 2024–26 · all dates",
+                "Count distinct active dates. Evaluation only."
+              ],
+              [
+                "fire_days_per_yr_24_26",
+                "0.3333",
+                "days/cell/year",
+                "FIRMS 2024–26 · all dates",
+                "Divide active dates by 3 years to compare rates. Evaluation only."
+              ],
+              [
+                "burn_years_24_26",
+                "1.0",
+                "years",
+                "FIRMS 2024–26 · all dates",
+                "Count years with activity to assess recurrence. Evaluation only."
+              ],
+              [
+                "frp_sum_24_26",
+                "1.26",
+                "MW",
+                "FIRMS 2024–26 · all dates",
+                "Sum sampled fire radiative power as a signal of activity. This does not measure energy. Evaluation only."
+              ],
+              [
+                "frp_max_24_26",
+                "1.26",
+                "MW",
+                "FIRMS 2024–26 · all dates",
+                "Identify the strongest observed signal. Evaluation only."
+              ],
+              [
+                "fires_raw_19_26",
+                "3.0",
+                "detections",
+                "FIRMS 2019–26",
+                "Audit the count after deduplication, district and vegetation filters, before confidence screening. Never use as history."
+              ],
+              [
+                "peak_fires_19_23",
+                "2.0",
+                "detections",
+                "FIRMS 2019–23 · peak",
+                "Count qualifying observations, including repeat passes. Baseline."
+              ],
+              [
+                "peak_fire_days_19_23",
+                "1.0",
+                "cell-days",
+                "FIRMS 2019–23 · peak",
+                "Count distinct active dates. Baseline."
+              ],
+              [
+                "peak_fire_days_per_yr_19_23",
+                "0.2",
+                "days/cell/year",
+                "FIRMS 2019–23 · peak",
+                "Divide active dates by 5 years to compare rates. Baseline."
+              ],
+              [
+                "peak_burn_years_19_23",
+                "1.0",
+                "years",
+                "FIRMS 2019–23 · peak",
+                "Count years with activity to assess recurrence. Baseline."
+              ],
+              [
+                "peak_frp_sum_19_23",
+                "1.07",
+                "MW",
+                "FIRMS 2019–23 · peak",
+                "Sum sampled fire radiative power as a signal of activity. This does not measure energy. Baseline."
+              ],
+              [
+                "peak_fires_24_26",
+                "1.0",
+                "detections",
+                "FIRMS 2024–26 · peak",
+                "Count qualifying observations, including repeat passes. Evaluation only."
+              ],
+              [
+                "peak_fire_days_24_26",
+                "1.0",
+                "cell-days",
+                "FIRMS 2024–26 · peak",
+                "Count distinct active dates. Evaluation only."
+              ],
+              [
+                "peak_fire_days_per_yr_24_26",
+                "0.3333",
+                "days/cell/year",
+                "FIRMS 2024–26 · peak",
+                "Divide active dates by 3 years to compare rates. Evaluation only."
+              ],
+              [
+                "peak_burn_years_24_26",
+                "1.0",
+                "years",
+                "FIRMS 2024–26 · peak",
+                "Count years with activity to assess recurrence. Evaluation only."
+              ],
+              [
+                "peak_frp_sum_24_26",
+                "1.26",
+                "MW",
+                "FIRMS 2024–26 · peak",
+                "Sum sampled fire radiative power as a signal of activity. This does not measure energy. Evaluation only."
+              ],
+              [
+                "offseason_fire_days_19_23",
+                "0.0",
+                "cell-days",
+                "FIRMS 2019–23",
+                "Subtract peak days from all dates to check seasonality. Baseline."
+              ],
+              [
+                "offseason_fire_days_24_26",
+                "0.0",
+                "cell-days",
+                "FIRMS 2024–26",
+                "Subtract peak days from all dates to check seasonality. Evaluation only."
+              ],
+              [
+                "road_dist_m",
+                "169.0",
+                "m",
+                "Buffered OSM",
+                "Straight distance from centre to nearest drivable road. Primary access test."
+              ],
+              [
+                "drive_or_track_dist_m",
+                "169.0",
+                "m",
+                "Buffered OSM",
+                "Straight distance from centre to nearest drivable road or track. Alternative access check."
+              ],
+              [
+                "is_forest_primary",
+                "True",
+                "Boolean",
+                "Core + cover",
+                "Tree-Dominated Land requires a core cell with WorldCover trees ≥ 0.50 and Dynamic World crops < 0.15."
+              ],
+              [
+                "is_forest_dense",
+                "True",
+                "Boolean",
+                "Core + cover",
+                "Dense-Canopy Forest requires a core cell with Dynamic World trees ≥ 0.50."
+              ],
+              [
+                "is_pine_primary",
+                "True",
+                "Boolean",
+                "Cover + SRTM",
+                "Tree-Dominated Land at 1,000–1,800 m inclusive. A pine proxy."
+              ],
+              [
+                "is_acc_pine_primary",
+                "True",
+                "Boolean",
+                "Pine + OSM + SRTM",
+                "Tree-Dominated Land pine with road distance ≤ 500 m and slope ≤ 30°. Screen for feasible collection."
+              ],
+              [
+                "is_pine_dense",
+                "True",
+                "Boolean",
+                "Cover + SRTM",
+                "Dense-Canopy Forest at 1,000–1,800 m inclusive. A pine proxy."
+              ],
+              [
+                "is_acc_pine_dense",
+                "True",
+                "Boolean",
+                "Pine + OSM + SRTM",
+                "Dense-Canopy Forest pine with road distance ≤ 500 m and slope ≤ 30°. Screen for feasible collection."
+              ]
+            ]
+          }
+        ]
+      ],
+      "4": [
+        [
+          "Try the access test on ALM_01112",
+          "Find ALM_01112 in the satellite export. Its baseline greenness is 0.676 and its moisture index is 0.256. Join these to terrain and land cover by cell ID. The whole square lies inside Almora. WorldCover labels 99.28% of it as trees, above 50%. The mean crop probability of 0.0416 is below 0.15. It qualifies as Tree-Dominated Land. At 1,265 m it also lies inside the pine elevation belt.",
+          "The map shows a mean slope of 29.26° and a road distance of 151.5 m. Compare those with 30° and 500 m. Both pass. If slope rose to 31°, the cell would remain in the pine belt but fail access. The mapped road snapshot is retrospective, so check conditions locally."
+        ]
+      ],
+      "5": [
+        [
+          "Maths before modelling · five small steps",
+          "1 · Mean and rate. Add 0, 1 and 5 days and divide by three cells to get two days per cell. If those counts span two seasons, divide again by two. The rate is one day per cell per season.",
+          "2 · Probability. If two of ten comparable cells showed activity, the observed fraction with any fire is 2/10 = 0.20. A probability ranges from zero to one. A count rate can exceed one because the same cell can be active on several dates.",
+          "3 · Standardisation. A standard deviation measures typical spread around the mean. Subtract the training mean and divide by the training standard deviation. If slopes average 20° with a spread of 5°, a 30° slope scores (30 − 20)/5 = 2. This helps compare regression coefficients. Keep the training scale when evaluating later data.",
+          "4 · Logarithms. A log asks what exponent produces a number. Since e raised to 0 is 1, ln(1) = 0. A log-rate model turns a score back into a positive rate by raising e to that score. Adding ln(2) ≈ 0.693 doubles the rate. An observed zero count is allowed because the model takes the log of the expected rate.",
+          "5 · Correlation. Give three cells predictions of 0.1, 0.3 and 0.2 and later counts of 1, 4 and 2. Both rank them first, third and second in ascending order. Spearman correlation is +1 even though the magnitudes differ. A reversed order gives −1. A value near zero suggests little consistent rank agreement.",
+          "Check yourself. If every prediction doubles, what changes? The expected total doubles. The ordering stays the same, so the rank correlation stays the same."
+        ]
+      ],
+      "6": [
+        [
+          "How a square gets a prediction",
+          "Each training row has clues called features and an answer called a target. A decision tree asks questions such as whether slope exceeds a threshold. The training data determine the splits. Each final group gets a prediction. Boosting adds small trees in sequence to correct errors left by earlier ones.",
+          "Model 2 learns with 2019–20 fire history and 2021–23 targets. For evaluation it uses 2019–23 history. ALM_01112 had one earlier peak date in five years, or 0.2 per year. With the other features the fitted model gives 0.2676 per year. This value comes from the saved model output. Rounding it to zero would erase information used for ranking."
+        ]
+      ],
+      "7": [
+        [
+          "Make the test fair",
+          "Cover the 2024–26 answer column. Freeze each score and selection rule first. Then reveal later dates. Compare the ordering for ranking and the total for calibration. Group nearby squares when checking uncertainty because one event may cross several cells.",
+          "Try a three-year forecast. A rate of 0.2676 gives 0.8028 expected peak days over three years. A single square can record two days even when its expected count is less than one. Check many squares before judging calibration."
+        ]
+      ],
+      "8": [
+        [
+          "Solve a tiny collection problem",
+          "Suppose you can spend four effort units. Cell A costs three and offers five predicted days. B and C each cost two and offer three days apiece. Which whole cells fit?",
+          "Choosing A leaves one unit unused. B and C together cost four and offer six days. The objective is the total benefit, the constraint is the spending limit and the decision for each cell is yes or no. The regional plan also has to move the loads."
+        ]
+      ],
+      "9": [
+        [
+          "Trace a load to the plant",
+          "For ALM_01112, multiply 25 hectares by the assumed yield of 1.62 tonnes per hectare per year, a pine fraction of 0.60 and tree cover of 0.9928. The estimated recoverable load is 24.13 tonnes per year. This is a scenario estimate.",
+          "The risk-based five-hub plan assigns the whole load to H13. The cell centre is 151.5 m from a mapped road. From the assigned network node, the route runs 42.97 km to the hub. These distances describe different legs. A crew still needs field confirmation of access and actual yield."
+        ]
+      ],
+      "10": [
+        [
+          "Two real squares · from inputs to a decision",
+          "Read down the first cell, then compare the second. Hide the last row until you have picked a plan. The primary zone compares risk across the pine belt. The highest-fifth flag ranks only accessible pine. Stage 4A chooses locations under a clearing budget. Stage 4B starts again from eligible cells. The five-hub plan jointly chooses cells and routes under budget and capacity limits.",
+          [
+            [
+              "Read across one step",
+              "Unit or basis",
+              "ALM_01112",
+              "ALM_00171"
+            ],
+            [
+              "Inside district",
+              "fraction of square",
+              "1.0",
+              "1.0"
+            ],
+            [
+              "Tree cover",
+              "fraction of square",
+              "0.993",
+              "0.994"
+            ],
+            [
+              "Crop probability",
+              "mean probability",
+              "0.042",
+              "0.054"
+            ],
+            [
+              "Height",
+              "m",
+              "1265.4",
+              "1772.8"
+            ],
+            [
+              "Slope",
+              "degrees",
+              "29.26",
+              "27.69"
+            ],
+            [
+              "Road access",
+              "m",
+              "151.5",
+              "169.0"
+            ],
+            [
+              "Earlier peak detections",
+              "per cell in 2019–23",
+              "1.0",
+              "2.0"
+            ],
+            [
+              "Earlier peak dates",
+              "days per cell in 2019–23",
+              "1.0",
+              "1.0"
+            ],
+            [
+              "Model 2",
+              "predicted peak days/cell/year",
+              "0.2676",
+              "0.1458"
+            ],
+            [
+              "Primary zone",
+              "among pine cells",
+              "High-Risk Accessible Pine",
+              "Lower-Risk Accessible Pine"
+            ],
+            [
+              "Highest fifth?",
+              "among accessible pine cells",
+              "True",
+              "False"
+            ],
+            [
+              "Clearing only",
+              "Model 2 · 20% of total Medium clearing cost",
+              "Selected",
+              "Unselected"
+            ],
+            [
+              "Model 2 plan",
+              "five hubs · 15% cost cap",
+              "H13 · 24.13 t/year · 42.97 km",
+              "Unselected"
+            ],
+            [
+              "B1 plan",
+              "five hubs · 15% cost cap",
+              "Unselected",
+              "Unselected"
+            ],
+            [
+              "Reveal later peak dates",
+              "days per cell in 2024–26",
+              "2.0",
+              "1.0"
+            ]
+          ],
+          "Check the result. ALM_01112 contributes two recorded peak days to the Model 2 plan. ALM_00171 qualified but neither plan chose it. Its later day therefore contributes zero to both totals. A selected square counts once even if several trucks share its load.",
+          "For the complete risk-based plan, divide 286 recorded days by 1,581 eligible days to get 18.09%. Divide the same 286 by 5,292 core days to get 5.40%. The first question is how much eligible exposure the plan reaches. The second asks how much it reaches across the core. A practical recommendation is to check the H13 route and measure available needles before committing crews. To learn whether removal changes fire activity, compare treated and comparable untreated sites over time. The overlap alone cannot answer that question."
+        ]
+      ],
+      "13": [
+        [
+          "Reproduce the join with plain Python",
+          "Extract the team ZIP. Save the following as trace.py beside index.html and run python trace.py. Each CSV row becomes a dictionary keyed by its column names. Change the ID to ALM_00171 and compare the empty route list.",
+          {
+            "code": "import csv\nfrom pathlib import Path\n\nroot = Path(__file__).resolve().parent / \"outputs\"\ncell = \"ALM_01112\"\n\ndef matches(file):\n    with (root / file).open(encoding=\"utf-8-sig\", newline=\"\") as stream:\n        return [r for r in csv.DictReader(stream) if r[\"cell_id\"] == cell]\n\nrow = matches(\"stage1/almora_500m_master.csv\")[0]\nscore = matches(\"stage2/almora_stage2_risk_scores.csv\")[0]\nroutes = matches(\"stage4/stage4b_k5_assignments.csv\")\nprint(row[\"is_acc_pine_primary\"], score[\"r_hat_full_ml\"])\nprint([(r[\"hub_id\"], r[\"road_km\"]) for r in routes if r[\"method\"] == \"risk\"])\nprint(\"Later peak days\", row[\"peak_fire_days_24_26\"])"
+          }
+        ]
+      ]
+    },
+    "trace": [
+      {
+        "cell": "ALM_01112",
+        "master": {
+          "cell_id": "ALM_01112",
+          "utm_x": "400250.0",
+          "utm_y": "3266750.0",
+          "inside_frac": "1.0",
+          "tile_id": "T_40_326",
+          "is_core_cell": "True",
+          "lon": "79.970642",
+          "lat": "29.526399",
+          "dw_built_prob": "0.03576610791664821",
+          "dw_crop_prob": "0.04157298071444677",
+          "dw_shrub_prob": "0.09093591322507753",
+          "dw_tree_prob": "0.6453892117657636",
+          "elev_m": "1265.3584910987825",
+          "p19_23_ndmi": "0.2561881041880294",
+          "p19_23_ndvi": "0.6763262404960529",
+          "p24_26_ndmi": "0.2631739165458837",
+          "p24_26_ndvi": "0.6807799242301092",
+          "slope_deg": "29.256377677071427",
+          "south_pct": "0.336396877161775",
+          "wc_tree_pct": "0.9927999661174877",
+          "fires_19_23": "2.0",
+          "fire_days_19_23": "2.0",
+          "fire_days_per_yr_19_23": "0.4",
+          "burn_years_19_23": "2.0",
+          "frp_sum_19_23": "3.12",
+          "frp_max_19_23": "2.35",
+          "fires_24_26": "2.0",
+          "fire_days_24_26": "2.0",
+          "fire_days_per_yr_24_26": "0.6667",
+          "burn_years_24_26": "2.0",
+          "frp_sum_24_26": "2.35",
+          "frp_max_24_26": "1.49",
+          "fires_raw_19_26": "4.0",
+          "peak_fires_19_23": "1.0",
+          "peak_fire_days_19_23": "1.0",
+          "peak_fire_days_per_yr_19_23": "0.2",
+          "peak_burn_years_19_23": "1.0",
+          "peak_frp_sum_19_23": "2.35",
+          "peak_fires_24_26": "2.0",
+          "peak_fire_days_24_26": "2.0",
+          "peak_fire_days_per_yr_24_26": "0.6667",
+          "peak_burn_years_24_26": "2.0",
+          "peak_frp_sum_24_26": "2.35",
+          "offseason_fire_days_19_23": "1.0",
+          "offseason_fire_days_24_26": "0.0",
+          "road_dist_m": "151.5",
+          "drive_or_track_dist_m": "151.5",
+          "is_forest_primary": "True",
+          "is_forest_dense": "True",
+          "is_pine_primary": "True",
+          "is_acc_pine_primary": "True",
+          "is_pine_dense": "True",
+          "is_acc_pine_dense": "True"
+        },
+        "score": {
+          "cell_id": "ALM_01112",
+          "is_forest_primary": "True",
+          "is_pine_primary": "True",
+          "is_acc_pine_primary": "True",
+          "is_forest_dense": "True",
+          "elev_m": "1265.3584910987825",
+          "slope_deg": "29.256377677071427",
+          "road_dist_m": "151.5",
+          "wc_tree_pct": "0.9927999661174877",
+          "utm_x": "400250.0",
+          "utm_y": "3266750.0",
+          "lon": "79.970642",
+          "lat": "29.526399",
+          "r_hat_hist_only": "0.2",
+          "r_hat_static_terrain": "0.18281430036422083",
+          "r_hat_bio_no_ndmi": "0.24861115829283198",
+          "r_hat_bio_ndmi": "0.23805729690013622",
+          "r_hat_full_ml": "0.26755837362970386",
+          "peak_fire_days_24_26": "2.0",
+          "peak_fire_days_per_yr_24_26": "0.6667"
+        },
+        "zone": "High-Risk Accessible Pine",
+        "top_fifth": "True",
+        "clearing_medium_20": true,
+        "assignments": [
+          {
+            "method": "risk",
+            "cell_id": "ALM_01112",
+            "hub_id": "H13",
+            "snap_osm_node": "6499793198",
+            "routed_fraction": "1.0",
+            "annual_cell_biomass_tonnes": "24.125039176654948",
+            "hauled_tonnes_per_year": "24.125039176654948",
+            "road_km": "42.96720951456392",
+            "euclid_km": "25.045711123363795",
+            "haul_cost_units": "1.0964072452641402",
+            "peak_fire_days_24_26": "2",
+            "dominant_catchment_hub": "True"
+          }
+        ]
+      },
+      {
+        "cell": "ALM_00171",
+        "master": {
+          "cell_id": "ALM_00171",
+          "utm_x": "382750.0",
+          "utm_y": "3259750.0",
+          "inside_frac": "1.0",
+          "tile_id": "T_38_325",
+          "is_core_cell": "True",
+          "lon": "79.790834",
+          "lat": "29.461715",
+          "dw_built_prob": "0.04968593335993071",
+          "dw_crop_prob": "0.05393112726129719",
+          "dw_shrub_prob": "0.11030715893338272",
+          "dw_tree_prob": "0.5952027053395037",
+          "elev_m": "1772.7898154814834",
+          "p19_23_ndmi": "0.15075461487648076",
+          "p19_23_ndvi": "0.6878393194472322",
+          "p24_26_ndmi": "0.12654551246390802",
+          "p24_26_ndvi": "0.6756947134936293",
+          "slope_deg": "27.693306792031933",
+          "south_pct": "0.0039953129191196155",
+          "wc_tree_pct": "0.993999971764573",
+          "fires_19_23": "2.0",
+          "fire_days_19_23": "1.0",
+          "fire_days_per_yr_19_23": "0.2",
+          "burn_years_19_23": "1.0",
+          "frp_sum_19_23": "1.07",
+          "frp_max_19_23": "0.55",
+          "fires_24_26": "1.0",
+          "fire_days_24_26": "1.0",
+          "fire_days_per_yr_24_26": "0.3333",
+          "burn_years_24_26": "1.0",
+          "frp_sum_24_26": "1.26",
+          "frp_max_24_26": "1.26",
+          "fires_raw_19_26": "3.0",
+          "peak_fires_19_23": "2.0",
+          "peak_fire_days_19_23": "1.0",
+          "peak_fire_days_per_yr_19_23": "0.2",
+          "peak_burn_years_19_23": "1.0",
+          "peak_frp_sum_19_23": "1.07",
+          "peak_fires_24_26": "1.0",
+          "peak_fire_days_24_26": "1.0",
+          "peak_fire_days_per_yr_24_26": "0.3333",
+          "peak_burn_years_24_26": "1.0",
+          "peak_frp_sum_24_26": "1.26",
+          "offseason_fire_days_19_23": "0.0",
+          "offseason_fire_days_24_26": "0.0",
+          "road_dist_m": "169.0",
+          "drive_or_track_dist_m": "169.0",
+          "is_forest_primary": "True",
+          "is_forest_dense": "True",
+          "is_pine_primary": "True",
+          "is_acc_pine_primary": "True",
+          "is_pine_dense": "True",
+          "is_acc_pine_dense": "True"
+        },
+        "score": {
+          "cell_id": "ALM_00171",
+          "is_forest_primary": "True",
+          "is_pine_primary": "True",
+          "is_acc_pine_primary": "True",
+          "is_forest_dense": "True",
+          "elev_m": "1772.7898154814834",
+          "slope_deg": "27.693306792031933",
+          "road_dist_m": "169.0",
+          "wc_tree_pct": "0.993999971764573",
+          "utm_x": "382750.0",
+          "utm_y": "3259750.0",
+          "lon": "79.790834",
+          "lat": "29.461715",
+          "r_hat_hist_only": "0.2",
+          "r_hat_static_terrain": "0.18204844021127367",
+          "r_hat_bio_no_ndmi": "0.1452109976551958",
+          "r_hat_bio_ndmi": "0.13783160642891354",
+          "r_hat_full_ml": "0.14577853293396423",
+          "peak_fire_days_24_26": "1.0",
+          "peak_fire_days_per_yr_24_26": "0.3333"
+        },
+        "zone": "Lower-Risk Accessible Pine",
+        "top_fifth": "False",
+        "clearing_medium_20": false,
+        "assignments": []
+      }
+    ],
+    "units": {
+      "rate": "peak days per cell per year",
+      "load": "tonnes per year per assignment",
+      "haul": "km per route",
+      "later": "peak cell-days per cell over 2024–26",
+      "baseline": "peak cell-days per cell over 2019–23"
+    }
+  },
   "five_hubs": {
     "eligible_cells": 3967,
     "eligible_days": 1581,

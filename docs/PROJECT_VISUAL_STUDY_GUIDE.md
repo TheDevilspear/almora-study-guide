@@ -17,6 +17,22 @@ The paired 95% interval for the difference of 70 days extends from −21.1 to 16
 
 Imagine you have one crew and enough time for one hillside. The mill wants more needles. The fire team wants to reach places where fires recur. These goals can send the very same crew in opposite directions.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Cell | A fixed square on the map. |
+| Exposure | Recorded fire activity in the area of interest. |
+| Biomass | The mass of plant material, here fallen pine needles. |
+
+### First visit · follow one square
+
+Imagine a spreadsheet laid over a map. Each row describes a 500 m square called a cell. Write ALM_01112 at the top of a page. Keep three columns for what we observed, what we predicted and what a crew might do.
+
+Start with the two hills below. In chapters 2–4, find out what satellites can see and which squares crews might reach. In 5–7, predict how many dates will show fire activity and check the predictions against later years. In 8–10, spend a limited budget and trace your square to a plant. Use 11–13 to check the evidence and 14–16 to practise explaining it.
+
+One fire-day means one cell with at least one qualifying detection on one date. If a satellite sees heat twice in the same square today and once tomorrow, record three detections and two fire-days.
+
 **What did we study?** We asked how much recorded peak-season fire exposure a feasible pine-needle collection plan could reach in Almora.
 
 *How did you test it?* We ranked cells using earlier data, constructed plans with access, cost and processing limits, then counted later fire-days in the chosen cells.
@@ -41,6 +57,13 @@ Imagine you have one crew and enough time for one hillside. The mill wants more 
 
 Chir pine sheds needles that can form a dry, continuous layer on the ground. A surface fire can travel through that layer. Collectors could take some litter to a plant that compresses it into fuel briquettes. In steep country, the journey from the tree to the road may be the hardest part.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Briquette | Compressed material used as fuel. |
+| Yield | Material available per unit of land and time. |
+
 **Why start in Almora?** Almora is a Himalayan district in Uttarakhand, India. Pine, steep slopes and uneven roads make it possible to study a practical conflict between exposure and supply within one district.
 
 *Why avoid district averages?* A road beside one slope cannot serve every slope equally. A district total hides who can reach the material.
@@ -60,6 +83,217 @@ Chir pine sheds needles that can form a dry, continuous layer on the ground. A s
 ## 3 · Dataset lab
 
 Start with a place, a date and a measurement. A satellite sees a patch of ground, a road file traces lines and an elevation map stores heights. Give each observation a cell ID before combining the layers. Keep dates so future outcomes cannot become predictors.
+
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Band | A range of wavelengths measured by a sensor. |
+| Raster | A grid of pixel values. |
+| Vector | Points, lines or polygons with attached information. |
+| CRS | The coordinate reference system tells you how to place numbers on Earth. |
+
+### From sunlight to a number
+
+Sunlight strikes leaves. A sensor above Earth records light in wavelength ranges called bands. Processing corrects for the atmosphere to estimate surface reflectance, the fraction of incoming light the surface reflects. A pixel stores a value for one patch of ground.
+
+Healthy leaves often absorb red light and reflect near-infrared light (NIR). Compare those bands for greenness (NDVI). Swap red for shortwave infrared (SWIR), which responds to water absorption, for a moisture indicator (NDMI). Neither index weighs dry needles.
+
+Try these invented Sentinel-2 reflectances. B4 is red, B8 is NIR and B11 is SWIR. Subtract the two readings and divide by their sum. With B8 = 0.60 and B4 = 0.20, NDVI = 0.40 / 0.80 = 0.50. With B11 = 0.40, NDMI = 0.20 / 1.00 = 0.20.
+
+Keep positive bands and Cloud Score+ cs ≥ 0.60 on days 15–74 of each year. Take the median index at each pixel across the period, then average within each square. An annual window ends on March 14 in leap years and March 15 otherwise. FIRMS uses heat observations in a separate stream.
+
+### Read three files before joining them
+
+1 · FIRMS points. These invented CSV rows show the input format. Assume all three locations fall in the same cell, inside Almora. Type 0 means vegetation. A blank type also passes. Confidence n and h pass, l fails.
+
+```csv
+latitude,longitude,acq_date,acq_time,confidence,type,frp
+29.5264,79.9706,2022-04-10,0520,n,0,1.4
+29.5264,79.9706,2022-04-10,0710,h,0,2.1
+29.5264,79.9706,2022-04-11,0530,l,0,0.5
+```
+
+Count before scrolling. Two observations survive because their acquisition times differ and both pass confidence screening. They share a date, so the target increases by one fire-day. FRP measures radiative power in megawatts.
+
+2 · A raster is a rectangle of numbers. Here is a small invented red-band image before aggregation. Read rows from north to south. Each value represents a pixel’s reflectance.
+
+| West | Centre | East |
+|---|---|---|
+| 0.10 | 0.12 | 0.18 |
+| 0.14 | 0.20 | 0.16 |
+| 0.11 | 0.09 | 0.13 |
+
+Compare that with real baseline NDVI from the master table, arranged geographically. Each value now represents a 500 m square. ALM_01112 is in the centre. The two grids illustrate different scales and quantities.
+
+| West | Centre | East |
+|---|---|---|
+| 0.69 | 0.654 | 0.584 |
+| 0.622 | 0.676 | 0.66 |
+| 0.613 | 0.623 | 0.616 |
+
+3 · A road is an ordered line with attributes. Here is the first cached OpenStreetMap driving edge, after import into the project. Its road class and reference describe the line.
+
+| osmid | highway | ref | length (m per edge) |
+|---|---|---|---|
+| [267392115, 244500700] | trunk | NH309A | 2825.7238572377396 |
+
+The first two vertices in UTM 44N metres, rounded to one decimal place, are (410507.6, 3266000.6) → (410530.1, 3265973.1). The stored length covers the whole edge. Measure from each cell centre to the closest point along the buffered road network. A later routing step follows connected roads to a hub.
+
+### Master CSV · every column
+
+Read the value for ALM_00171 beside each field. Boolean means True or False. A fraction of 0.50 means half. A zero count means no qualifying detection was recorded. A missing measurement is unknown.
+
+The suffix 19_23 covers five baseline years and 24_26 covers three evaluation years. The FIRMS record ends on 31 October 2026. Peak always means March 16 through June 15 inclusive. Keep later measurements, combined-period counts and later outcomes out of the predictor set. Even baseline fields must precede the target when building fire history.
+
+| Column | ALM_00171 | Unit | Source | How to read it |
+|---|---|---|---|---|
+| cell_id | ALM_00171 | ID | Grid | Join this square across tables. Keep leading zeros. |
+| utm_x | 382750.0 | m | UTM 44N | Locate the centre by its easting for distance calculations. |
+| utm_y | 3259750.0 | m | UTM 44N | Locate the centre by its northing for distance calculations. |
+| inside_frac | 1.0 | 0–1 | GAUL intersection | Share of the square inside Almora. Multiply by 100 for percent. |
+| tile_id | T_38_325 | ID | 10 km grid | Keep neighbours together in spatial validation. |
+| is_core_cell | True | Boolean | Boundary | Keep squares at least half inside Almora. |
+| lon | 79.790834 | degrees | WGS84 | Plot the centre’s longitude on a web map. |
+| lat | 29.461715 | degrees | WGS84 | Plot the centre’s latitude on a web map. |
+| dw_built_prob | 0.04968593335993071 | 0–1 | Dynamic World 2019–23 | Mean probability of built land. Check settlement influence. |
+| dw_crop_prob | 0.05393112726129719 | 0–1 | Dynamic World 2019–23 | Mean probability of crops. Exclude crop mixtures from the primary mask. |
+| dw_shrub_prob | 0.11030715893338272 | 0–1 | Dynamic World 2019–23 | Mean probability of shrub and scrub. Check mixed vegetation. |
+| dw_tree_prob | 0.5952027053395037 | 0–1 | Dynamic World 2019–23 | Mean probability of trees. Define the dense mask. |
+| elev_m | 1772.7898154814834 | m | SRTM | Mean height above sea level for the pine belt. |
+| p19_23_ndmi | 0.15075461487648076 | −1 to 1 | Sentinel-2 2019–23 | Cell mean of pre-peak median moisture index. Baseline. |
+| p19_23_ndvi | 0.6878393194472322 | −1 to 1 | Sentinel-2 2019–23 | Cell mean of pre-peak median greenness index. Baseline. |
+| p24_26_ndmi | 0.12654551246390802 | −1 to 1 | Sentinel-2 2024–26 | Cell mean of pre-peak median moisture index. Evaluation only. |
+| p24_26_ndvi | 0.6756947134936293 | −1 to 1 | Sentinel-2 2024–26 | Cell mean of pre-peak median greenness index. Evaluation only. |
+| slope_deg | 27.693306792031933 | degrees | SRTM | Mean steepness for access and clearing effort. |
+| south_pct | 0.0039953129191196155 | 0–1 | SRTM | Share facing 135° through 225°. Describes solar exposure. |
+| wc_tree_pct | 0.993999971764573 | 0–1 | WorldCover 2021 | Share of pixels labelled trees for screening and supply. |
+| fires_19_23 | 2.0 | detections | FIRMS 2019–23 · all dates | Count qualifying observations, including repeat passes. Baseline. |
+| fire_days_19_23 | 1.0 | cell-days | FIRMS 2019–23 · all dates | Count distinct active dates. Baseline. |
+| fire_days_per_yr_19_23 | 0.2 | days/cell/year | FIRMS 2019–23 · all dates | Divide active dates by 5 years to compare rates. Baseline. |
+| burn_years_19_23 | 1.0 | years | FIRMS 2019–23 · all dates | Count years with activity to assess recurrence. Baseline. |
+| frp_sum_19_23 | 1.07 | MW | FIRMS 2019–23 · all dates | Sum sampled fire radiative power as a signal of activity. This does not measure energy. Baseline. |
+| frp_max_19_23 | 0.55 | MW | FIRMS 2019–23 · all dates | Identify the strongest observed signal. Baseline. |
+| fires_24_26 | 1.0 | detections | FIRMS 2024–26 · all dates | Count qualifying observations, including repeat passes. Evaluation only. |
+| fire_days_24_26 | 1.0 | cell-days | FIRMS 2024–26 · all dates | Count distinct active dates. Evaluation only. |
+| fire_days_per_yr_24_26 | 0.3333 | days/cell/year | FIRMS 2024–26 · all dates | Divide active dates by 3 years to compare rates. Evaluation only. |
+| burn_years_24_26 | 1.0 | years | FIRMS 2024–26 · all dates | Count years with activity to assess recurrence. Evaluation only. |
+| frp_sum_24_26 | 1.26 | MW | FIRMS 2024–26 · all dates | Sum sampled fire radiative power as a signal of activity. This does not measure energy. Evaluation only. |
+| frp_max_24_26 | 1.26 | MW | FIRMS 2024–26 · all dates | Identify the strongest observed signal. Evaluation only. |
+| fires_raw_19_26 | 3.0 | detections | FIRMS 2019–26 | Audit the count after deduplication, district and vegetation filters, before confidence screening. Never use as history. |
+| peak_fires_19_23 | 2.0 | detections | FIRMS 2019–23 · peak | Count qualifying observations, including repeat passes. Baseline. |
+| peak_fire_days_19_23 | 1.0 | cell-days | FIRMS 2019–23 · peak | Count distinct active dates. Baseline. |
+| peak_fire_days_per_yr_19_23 | 0.2 | days/cell/year | FIRMS 2019–23 · peak | Divide active dates by 5 years to compare rates. Baseline. |
+| peak_burn_years_19_23 | 1.0 | years | FIRMS 2019–23 · peak | Count years with activity to assess recurrence. Baseline. |
+| peak_frp_sum_19_23 | 1.07 | MW | FIRMS 2019–23 · peak | Sum sampled fire radiative power as a signal of activity. This does not measure energy. Baseline. |
+| peak_fires_24_26 | 1.0 | detections | FIRMS 2024–26 · peak | Count qualifying observations, including repeat passes. Evaluation only. |
+| peak_fire_days_24_26 | 1.0 | cell-days | FIRMS 2024–26 · peak | Count distinct active dates. Evaluation only. |
+| peak_fire_days_per_yr_24_26 | 0.3333 | days/cell/year | FIRMS 2024–26 · peak | Divide active dates by 3 years to compare rates. Evaluation only. |
+| peak_burn_years_24_26 | 1.0 | years | FIRMS 2024–26 · peak | Count years with activity to assess recurrence. Evaluation only. |
+| peak_frp_sum_24_26 | 1.26 | MW | FIRMS 2024–26 · peak | Sum sampled fire radiative power as a signal of activity. This does not measure energy. Evaluation only. |
+| offseason_fire_days_19_23 | 0.0 | cell-days | FIRMS 2019–23 | Subtract peak days from all dates to check seasonality. Baseline. |
+| offseason_fire_days_24_26 | 0.0 | cell-days | FIRMS 2024–26 | Subtract peak days from all dates to check seasonality. Evaluation only. |
+| road_dist_m | 169.0 | m | Buffered OSM | Straight distance from centre to nearest drivable road. Primary access test. |
+| drive_or_track_dist_m | 169.0 | m | Buffered OSM | Straight distance from centre to nearest drivable road or track. Alternative access check. |
+| is_forest_primary | True | Boolean | Core + cover | Tree-Dominated Land requires a core cell with WorldCover trees ≥ 0.50 and Dynamic World crops < 0.15. |
+| is_forest_dense | True | Boolean | Core + cover | Dense-Canopy Forest requires a core cell with Dynamic World trees ≥ 0.50. |
+| is_pine_primary | True | Boolean | Cover + SRTM | Tree-Dominated Land at 1,000–1,800 m inclusive. A pine proxy. |
+| is_acc_pine_primary | True | Boolean | Pine + OSM + SRTM | Tree-Dominated Land pine with road distance ≤ 500 m and slope ≤ 30°. Screen for feasible collection. |
+| is_pine_dense | True | Boolean | Cover + SRTM | Dense-Canopy Forest at 1,000–1,800 m inclusive. A pine proxy. |
+| is_acc_pine_dense | True | Boolean | Pine + OSM + SRTM | Dense-Canopy Forest pine with road distance ≤ 500 m and slope ≤ 30°. Screen for feasible collection. |
+
+### Understanding the dataset from scratch
+
+Start with a CSV you already know. A row describes something, columns describe its attributes, and an ID lets you match it to another table. GIS, short for geographic information systems, adds a way to show where that thing is. The geometry says where to draw it. A coordinate reference system, or CRS, says how to interpret those coordinates.
+
+### What geospatial data looks like
+
+| Data structure | What it could look like in a file | What you would see on a map |
+|---|---|---|
+| Vector point | A longitude and latitude pair, plus attributes such as a date and confidence. | A dot. An active-fire detector's dot locates a detection, with uncertainty around the actual fire. |
+| Vector line | An ordered sequence of coordinate pairs, with road attributes alongside it. | A road drawn as connected segments. A GIS can measure distances to the line. |
+| Vector polygon | A closed sequence of vertices, with attributes such as a district name or cell ID. | A district outline or a filled square. The polygon has an area you can intersect with another shape. |
+| Raster | A rectangular array of pixels with a map origin, pixel size and CRS. Each band supplies a separate value at a pixel. | An aerial image, a green-to-brown vegetation layer, or a color scale for elevation. Pixels may contain numbers or category codes. |
+| Road graph | A table of nodes and a table of edges connecting node IDs, with lengths or other weights. | A network of junctions and traversable links. Routes follow connectivity even when points look close on the map. |
+
+A familiar CSV can already be spatial A CSV with longitude and latitude can be drawn as points once the software knows those columns and their CRS. A cell-center pair marks the middle of a square. Its GeoPackage record stores the actual footprint, which is what you need for an area calculation or a point-in-cell join.
+
+Here is a small GeoJSON feature. This point uses the real center of the example cell below. Its geometry stores longitude first and latitude second. Its properties carry the same ID you would look up in a CSV.
+
+```
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      79.790834,
+      29.461715
+    ]
+  },
+  "properties": {
+    "cell_id": "ALM_00171"
+  }
+}
+```
+
+### Which inputs Almora used
+
+| Source | What the input looked like | What the pipeline kept |
+|---|---|---|
+| FAO district boundary | A polygon from Earth Engine collection FAO/GAUL/2025/level2, cached locally as GeoJSON. | The Almora outline used for clipping and for deciding how much of each grid cell is in the district. |
+| NASA FIRMS VIIRS | Records from Suomi NPP and NOAA-20. The original workflow accepted downloaded archives, Shapefiles and CSVs with location, acquisition date, confidence and fire attributes. | Cleaned points and then per-cell counts. A satellite detection is not a surveyed ignition point or a burnt-area polygon. |
+| Sentinel-2 and Cloud Score+ | Earth Engine image collections. A date has spectral bands and a linked cloud-score band, rather than one row per pixel in a downloaded CSV. | Screened optical pixels, NDVI and NDMI indices, and period composites. The analysis used tiled per-cell values from Earth Engine. |
+| Dynamic World | An Earth Engine raster collection of land-cover probabilities, including tree, crop, built-up and shrub classes. | Historical mean probability for each retained class, summarized by cell. |
+| ESA WorldCover 2021 | A categorical raster. Each mapped pixel has a land-cover class. | The proportion of pixels classified as tree cover within the cell. This is a different quantity from Dynamic World tree confidence. |
+| SRTM terrain | An elevation raster with heights at regular positions. | Elevation, slope and the share of pixels facing south. Aspect is summarized by a pixel mask, which avoids averaging compass angles across north. |
+| OpenStreetMap | Mapped drivable roads and tracks stored as vector lines. A separate OSMnx GraphML cache stores node and edge connectivity for routes. | Nearest-road and road-or-track distances at Stage 1. Stage 4B uses shortest paths along connected road edges for haul. |
+
+- [Cached district outline (GeoJSON)](../outputs/stage1/cache/almora_boundary.geojson)
+
+- [Cached drivable road lines (GeoPackage)](../outputs/stage1/cache/osm_drive_edges.gpkg)
+
+- [Cached drivable road network (GraphML)](../outputs/stage4/cache/almora_drive_network.graphml)
+
+- [Stage 1 audit and source history](../docs/stage1_audit_and_decisions.md)
+
+### How the pipeline turned layers into rows
+
+| Transformation | A CSV analogy | What it did here |
+|---|---|---|
+| Set the CRS and reproject | Convert all measurements to a common unit first. | GPS longitude and latitude in WGS 84 are degrees. The working grid uses UTM zone 44N in meters, so a 500 m square and road distances have a common metric scale. Reprojection changes coordinate values while preserving the represented place. |
+| Clip and draw a common grid | Filter records to the study area, then define the unit of a row. | The full district grid keeps 13,013 squares with positive district overlap. A cell is marked core when at least half of it lies in Almora. The core group contains 12,588 cells. Grid polygons are full squares, with inside_frac recording the district overlap. |
+| Composite and summarize rasters by zone | Group by cell_id and compute summaries. | The pipeline removes unsuitable optical pixels, computes indices and makes period composites. Across pixels in each square it calculates summaries such as mean NDMI and tree-cover fraction. This step is called zonal statistics. Finer pixels become compact cell-level attributes. |
+| Spatially join detections to polygons | Look up a key by testing location before you merge. | After filtering dates, fire type and confidence and clipping to the district, the pipeline asks which grid square intersects each point. It assigns a point once even when it touches a grid edge. Counting unique dates per cell yields fire-days, so multiple detections in a cell on one date count as one cell-day. |
+| Measure access and build masks | Add derived columns and Boolean filters. | The nearest-road join measures from cell centers to the buffered mapped lines in meters. Forest, pine-belt and accessible-pine masks then apply vegetation, elevation, road and slope rules. Reported district network length uses clipped undirected geometry. Hub haul is a different calculation that follows road links. |
+| Write a table and a map-ready copy | Export the same keyed records in two useful formats. | The CSV holds attributes and center coordinates for modeling. The GeoPackage stores the square polygons and attributes for spatial work. Both use cell_id. Stage 2 can train on the tabular features and join its scores back to the polygons for maps. |
+
+### Follow one real cell: ALM_00171
+
+This accessible-pine cell has recorded peak fire-days in both periods. It is an example of how the files connect. The display rounds coordinates or measurements only where indicated.
+
+```
+cell_id,utm_x,utm_y,road_dist_m,peak_fire_days_19_23,peak_fire_days_24_26
+ALM_00171,382750.0,3259750.0,169.0,1.0,1.0
+```
+
+| Read this as | Saved values for the same cell |
+|---|---|
+| Center as GPS coordinates | 79.790834 longitude, 29.461715 latitude (degrees) |
+| Area on the map | EPSG:32644 polygon bounds x = 382500 to 383000 m and y = 3259500 to 3260000 m, read from the saved GeoPackage geometry |
+| District overlap | inside_frac = 1.0; is_core_cell = True |
+| Raster summaries | elev_m = 1772.8 m, slope_deg = 27.7°, wc_tree_pct = 99.4% as a fraction formatted as a percentage |
+| Operational access | road_dist_m = 169.0 m; is_acc_pine_primary = True |
+| Modeling time split | Observed peak fire-days: 1 in 2019–2023 and 1 in 2024–2026. Later outcomes are held back for evaluation. |
+
+One row can hold columns with different roles The master CSV retains both periods for analysis and auditing. The frozen prediction uses eligible historical inputs. Columns named p24_26 or ending 24_26 pertain to the later period. Their presence in the file does not make them training inputs.
+
+### Open the files and try the workflow
+
+- Open the [master CSV](../outputs/stage1/almora_500m_master.csv) and find ALM_00171. Look at the center coordinates and the fire-day totals.
+
+- Open the [grid GeoPackage](../outputs/stage1/almora_500m_grid.gpkg) in a GIS viewer. Find ALM_00171 in the attribute table and select it. The same row now highlights a square on a map.
+
+- Add the [district GeoJSON](../outputs/stage1/cache/almora_boundary.geojson) and [drivable road layer](../outputs/stage1/cache/osm_drive_edges.gpkg) . Notice that a district is a filled shape and roads are lines. Use the [Stage 1 browser map](../outputs/stage1/stage1_visual_verification.html) for the prepared overview.
 
 **What is FIRMS?** NASA’s Fire Information for Resource Management System distributes thermal detections. We used Visible Infrared Imaging Radiometer Suite (VIIRS) observations from Suomi NPP and NOAA-20.
 
@@ -89,6 +323,20 @@ Start with a place, a date and a measurement. A satellite sees a patch of ground
 
 Lay a 500 m mesh over the district. First keep squares mostly in Almora. Then ask whether their cover resembles tree-dominated land, whether elevation suits pine and whether a crew could plausibly reach them. At every step count what you excluded.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Mask | A yes or no rule for including a cell. |
+| Proxy | An indirect clue, such as elevation for possible pine habitat. |
+| Hectare | 10,000 square metres. |
+
+### Try the access test on ALM_01112
+
+Find ALM_01112 in the satellite export. Its baseline greenness is 0.676 and its moisture index is 0.256. Join these to terrain and land cover by cell ID. The whole square lies inside Almora. WorldCover labels 99.28% of it as trees, above 50%. The mean crop probability of 0.0416 is below 0.15. It qualifies as Tree-Dominated Land. At 1,265 m it also lies inside the pine elevation belt.
+
+The map shows a mean slope of 29.26° and a road distance of 151.5 m. Compare those with 30° and 500 m. Both pass. If slope rose to 31°, the cell would remain in the pine belt but fail access. The mapped road snapshot is retrospective, so check conditions locally.
+
 **Why use EPSG:32644?** UTM zone 44N puts coordinates in metres, so a 500 m side and a road distance have a consistent meaning.
 
 *Why 500 m?* It gives a common working scale near the 375 m VIIRS footprint. Averaging fine inputs cannot localise a detection to an individual tree.
@@ -117,6 +365,28 @@ Lay a 500 m mesh over the district. First keep squares mostly in Almora. Then as
 
 Think of one row per place. Inputs such as slope are features. The quantity to learn is the target. Training adjusts a rule using examples with known targets. Prediction applies that rule without looking at the later answers.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Feature | An input used to make a prediction. |
+| Target | The quantity a model learns to predict. |
+| Leakage | Using information that would be unavailable for a valid prediction. |
+
+### Maths before modelling · five small steps
+
+1 · Mean and rate. Add 0, 1 and 5 days and divide by three cells to get two days per cell. If those counts span two seasons, divide again by two. The rate is one day per cell per season.
+
+2 · Probability. If two of ten comparable cells showed activity, the observed fraction with any fire is 2/10 = 0.20. A probability ranges from zero to one. A count rate can exceed one because the same cell can be active on several dates.
+
+3 · Standardisation. A standard deviation measures typical spread around the mean. Subtract the training mean and divide by the training standard deviation. If slopes average 20° with a spread of 5°, a 30° slope scores (30 − 20)/5 = 2. This helps compare regression coefficients. Keep the training scale when evaluating later data.
+
+4 · Logarithms. A log asks what exponent produces a number. Since e raised to 0 is 1, ln(1) = 0. A log-rate model turns a score back into a positive rate by raising e to that score. Adding ln(2) ≈ 0.693 doubles the rate. An observed zero count is allowed because the model takes the log of the expected rate.
+
+5 · Correlation. Give three cells predictions of 0.1, 0.3 and 0.2 and later counts of 1, 4 and 2. Both rank them first, third and second in ascending order. Spearman correlation is +1 even though the magnitudes differ. A reversed order gives −1. A value near zero suggests little consistent rank agreement.
+
+Check yourself. If every prediction doubles, what changes? The expected total doubles. The ordering stays the same, so the rank correlation stays the same.
+
 **Why predict a rate?** Repeated fire-days matter to a collection decision. A yes or no label would give one day and six days the same value.
 
 *Why divide by years?* The historical and evaluation windows have different lengths. Annual rates make counts comparable.
@@ -141,6 +411,19 @@ Think of one row per place. Inputs such as slope are features. The quantity to l
 
 Build a predictor one group of inputs at a time. First describe a place, then add a moisture indicator, then let the model see its earlier fire record. Test on later years. A more complicated model has to earn its place.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Baseline | A reference period or a simple comparison method, depending on context. |
+| Boosting | Learning from earlier errors by adding small models in sequence. |
+
+### How a square gets a prediction
+
+Each training row has clues called features and an answer called a target. A decision tree asks questions such as whether slope exceeds a threshold. The training data determine the splits. Each final group gets a prediction. Boosting adds small trees in sequence to correct errors left by earlier ones.
+
+Model 2 learns with 2019–20 fire history and 2021–23 targets. For evaluation it uses 2019–23 history. ALM_01112 had one earlier peak date in five years, or 0.2 per year. With the other features the fitted model gives 0.2676 per year. This value comes from the saved model output. Rounding it to zero would erase information used for ranking.
+
 **What goes into Model 1a?** Terrain, road distance, canopy, built and shrub features describe the setting without winter NDMI or fire history.
 
 *What changes in 1b?* Add the winter normalised difference moisture index (NDMI), a moisture-related contrast between near-infrared and shortwave-infrared reflectance.
@@ -164,6 +447,20 @@ Build a predictor one group of inputs at a time. First describe a place, then ad
 ## 7 · Validation & statistics
 
 Imagine predicting two hillsides will see ten and five days. If they see two and one, the order is perfect but the totals are far too high. Ranking, calibration and uncertainty answer different questions.
+
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Holdout | Data set aside for the final evaluation. |
+| Calibration | Agreement between predicted and observed amounts. |
+| Fold | A group held out in one round of validation. |
+
+### Make the test fair
+
+Cover the 2024–26 answer column. Freeze each score and selection rule first. Then reveal later dates. Compare the ordering for ranking and the total for calibration. Group nearby squares when checking uncertainty because one event may cross several cells.
+
+Try a three-year forecast. A rate of 0.2676 gives 0.8028 expected peak days over three years. A single square can record two days even when its expected count is less than one. Check many squares before judging calibration.
 
 **What is the chronological test?** Fit with the 2019–2023 baseline and evaluate against 2024–2026 peak seasons. The study cutoff of 31 October 2026 includes the full last peak.
 
@@ -193,6 +490,20 @@ Imagine predicting two hillsides will see ten and five days. If they see two and
 
 Imagine packing a bag. Each square costs effort and comes with a benefit. A knapsack algorithm chooses a whole combination that fits. In our problem the bag is a budget measured in normalised cost units.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Objective | The quantity a plan seeks to maximise or minimise. |
+| Constraint | A limit every feasible plan must respect. |
+| Solver | Software that searches for a feasible combination with a good objective value. |
+
+### Solve a tiny collection problem
+
+Suppose you can spend four effort units. Cell A costs three and offers five predicted days. B and C each cost two and offer three days apiece. Which whole cells fit?
+
+Choosing A leaves one unit unused. B and C together cost four and offer six days. The objective is the total benefit, the constraint is the spending limit and the decision for each cell is yes or no. The regional plan also has to move the loads.
+
 **What is a binary variable?** A choice x is 1 when crews take a cell and 0 otherwise. Multiplying by cost makes unselected cells cost nothing.
 
 *What makes this a MILP?* Mixed-integer linear programming combines discrete decisions with linear constraints and an objective. Hub models also include continuous load fractions.
@@ -221,6 +532,20 @@ Imagine packing a bag. Each square costs effort and comes with a benefit. A knap
 
 Put a pin on each candidate plant. Each chosen square must send its estimated annual mass to open plants without overflowing any of them. Crews first reach a road, then loads travel along a network.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Hub | A site that receives material. |
+| Capacity | How many tonnes a site can accept each year. |
+| Haul | The road journey carrying a load. |
+
+### Trace a load to the plant
+
+For ALM_01112, multiply 25 hectares by the assumed yield of 1.62 tonnes per hectare per year, a pine fraction of 0.60 and tree cover of 0.9928. The estimated recoverable load is 24.13 tonnes per year. This is a scenario estimate.
+
+The risk-based five-hub plan assigns the whole load to H13. The cell centre is 151.5 m from a mapped road. From the assigned network node, the route runs 42.97 km to the hub. These distances describe different legs. A crew still needs field confirmation of access and actual yield.
+
 **What does Dijkstra’s algorithm do?** It finds shortest paths by repeatedly settling the closest unsettled node with non-negative edge lengths.
 
 *Why avoid straight lines?* Across 99,069 pairs at least 1 km apart the median road-to-straight ratio was 2.35. Mountain roads wind around slopes.
@@ -244,6 +569,39 @@ Put a pin on each candidate plant. Each chosen square must send its estimated an
 ## 10 · Results lab
 
 Read a planning result in order. Name the feasible land, the resource limit and the objective. Then compare tonnes, road distance and observed days. Finally ask whether the difference could vary across geography.
+
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Capture | The fraction of recorded days inside selected squares for a stated region. |
+| Denominator | The total used as the basis of a fraction. |
+
+### Two real squares · from inputs to a decision
+
+Read down the first cell, then compare the second. Hide the last row until you have picked a plan. The primary zone compares risk across the pine belt. The highest-fifth flag ranks only accessible pine. Stage 4A chooses locations under a clearing budget. Stage 4B starts again from eligible cells. The five-hub plan jointly chooses cells and routes under budget and capacity limits.
+
+| Read across one step | Unit or basis | ALM_01112 | ALM_00171 |
+|---|---|---|---|
+| Inside district | fraction of square | 1.0 | 1.0 |
+| Tree cover | fraction of square | 0.993 | 0.994 |
+| Crop probability | mean probability | 0.042 | 0.054 |
+| Height | m | 1265.4 | 1772.8 |
+| Slope | degrees | 29.26 | 27.69 |
+| Road access | m | 151.5 | 169.0 |
+| Earlier peak detections | per cell in 2019–23 | 1.0 | 2.0 |
+| Earlier peak dates | days per cell in 2019–23 | 1.0 | 1.0 |
+| Model 2 | predicted peak days/cell/year | 0.2676 | 0.1458 |
+| Primary zone | among pine cells | High-Risk Accessible Pine | Lower-Risk Accessible Pine |
+| Highest fifth? | among accessible pine cells | True | False |
+| Clearing only | Model 2 · 20% of total Medium clearing cost | Selected | Unselected |
+| Model 2 plan | five hubs · 15% cost cap | H13 · 24.13 t/year · 42.97 km | Unselected |
+| B1 plan | five hubs · 15% cost cap | Unselected | Unselected |
+| Reveal later peak dates | days per cell in 2024–26 | 2.0 | 1.0 |
+
+Check the result. ALM_01112 contributes two recorded peak days to the Model 2 plan. ALM_00171 qualified but neither plan chose it. Its later day therefore contributes zero to both totals. A selected square counts once even if several trucks share its load.
+
+For the complete risk-based plan, divide 286 recorded days by 1,581 eligible days to get 18.09%. Divide the same 286 by 5,292 core days to get 5.40%. The first question is how much eligible exposure the plan reaches. The second asks how much it reaches across the core. A practical recommendation is to check the H13 route and measure available needles before committing crews. To learn whether removal changes fire activity, compare treated and comparable untreated sites over time. The overlap alone cannot answer that question.
 
 **Why is the feasible ceiling low?** Accessible Pine contains 1,581 of 5,292 core peak fire-days. Even selecting all of it reaches only 29.88% of core exposure.
 
@@ -269,9 +627,23 @@ Read a planning result in order. Name the feasible land, the resource limit and 
 
 Open a figure, read the caption, identify the unit and say the conclusion aloud before revealing the answer. Each table follows the numbering in V5.3. A horizontal swipe reveals wide columns on a phone.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Interval | A range describing uncertainty under a specified method. |
+| Scenario | A set of assumptions used to explore a possible plan. |
+
 ## 12 · Limits & fieldwork
 
 Look deliberately for places where the plan fails. The two windows below were chosen after inspecting outcomes. They are examples of failure mechanisms. They cannot tell us how often those failures occur.
+
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Counterfactual | What would have happened without the intervention. |
+| Confounder | A factor related to both the intervention and outcome. |
 
 **What happened in the northern focus?** None of 94 highly ranked cells qualified. Their 148 observed days remained outside the access screen.
 
@@ -293,6 +665,37 @@ Look deliberately for places where the plan fails. The two windows below were ch
 
 Read each program as input, operation and output. Start at the saved audit. Follow cell_id from the master CSV into risk scores and then assignments. The final join can have several rows per cell, so check the unit before counting.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| CSV | A text table whose fields are separated by commas. |
+| Join | Match records from different tables using a shared key. |
+| Dictionary | A Python collection that retrieves values by name. |
+
+### Reproduce the join with plain Python
+
+Extract the team ZIP. Save the following as trace.py beside index.html and run python trace.py. Each CSV row becomes a dictionary keyed by its column names. Change the ID to ALM_00171 and compare the empty route list.
+
+```python
+import csv
+from pathlib import Path
+
+root = Path(__file__).resolve().parent / "outputs"
+cell = "ALM_01112"
+
+def matches(file):
+    with (root / file).open(encoding="utf-8-sig", newline="") as stream:
+        return [r for r in csv.DictReader(stream) if r["cell_id"] == cell]
+
+row = matches("stage1/almora_500m_master.csv")[0]
+score = matches("stage2/almora_stage2_risk_scores.csv")[0]
+routes = matches("stage4/stage4b_k5_assignments.csv")
+print(row["is_acc_pine_primary"], score["r_hat_full_ml"])
+print([(r["hub_id"], r["road_km"]) for r in routes if r["method"] == "risk"])
+print("Later peak days", row["peak_fire_days_24_26"])
+```
+
 **Why must the Stage 1 audit come first?** A wrong mask or time filter propagates to every score. Check the frozen audit and totals before interpreting Stage 2.
 
 *What would you assert?* Core IDs are unique, peak counts never exceed full counts, and accessible cells satisfy both access limits inside their pine mask.
@@ -309,13 +712,59 @@ Read each program as input, operation and output. Start at the saved audit. Foll
 
 Try answering aloud in under 30 seconds. Reveal the short answer, then explain the reasoning. Mark a question for another round if you miss its denominator or overstate the evidence.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Viva | An oral examination where you explain and defend your choices. |
+| Evidence | Observations or results that support a claim. |
+
 ## 15 · Rapid revision
 
 Practise the story in three passes. Explain the problem without numbers. Repeat with counts and denominators. End with the strongest objection and the field evidence you would collect next.
 
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Unit | What a number measures, such as metres. |
+| Rate | An amount per unit of exposure, such as days per cell per year. |
+
 ## 16 · Sources & glossary
 
 Use the numbered references for published sources and the atlas for our results. The stage files preserve the original analysis record. Where early notes use older wording, use V5.3 for the viva.
+
+### Words in this lesson
+
+| Term | Meaning |
+|---|---|
+| Citation | A pointer to the source of a claim. |
+| DOI | A persistent identifier for a publication or dataset. |
+
+### Glossary
+
+| Term | Plain-English explanation |
+|---|---|
+| Raster and vector | A raster is a grid of values, like elevation in adjacent pixels. A vector stores locations as points, lines or polygons, like VIIRS hotspots, road lines and Almora’s district boundary. |
+| Resolution | Resolution describes the footprint or spacing of a reading. Native optical bands and land-cover layers can be about 10 m, terrain here is about 30 m, VIIRS fire pixels are nominally 375 m, and the analysis pools them into 500 m cells. [NASA, VIIRS active-fire product guide](https://www.earthdata.nasa.gov/s3fs-public/2024-07/VIIRS_C2_AF-375m_User_Guide_1.0.pdf) · [Brown et al., Dynamic World class probabilities](https://doi.org/10.1038/s41597-022-01307-4) · [ESA, WorldCover product and epochs](https://esa-worldcover.org/en/data-access) |
+| Shapefile, GeoPackage, CSV | A .shp file stores shapes and needs companion files to carry the complete dataset. A .gpkg stores geometry and attributes together, while a .csv is a plain table useful for scores and summaries. |
+| CRS, or coordinate reference system | EPSG:4326 describes longitude and latitude in degrees. The project grid uses EPSG:32644, UTM Zone 44N, so cell sides, buffers and local distances can be measured in meters. |
+| Google Earth Engine, NASA FIRMS and VIIRS | Earth Engine prepares imagery and terrain layers. FIRMS publishes thermal-anomaly detections from sensors such as VIIRS on Suomi NPP and NOAA-20. The locked design uses those two platforms consistently and excludes NOAA-21 as an additional platform with a different record. 2018 had fewer pre-fire Sentinel-2 scenes. [NASA, VIIRS active-fire product guide](https://www.earthdata.nasa.gov/s3fs-public/2024-07/VIIRS_C2_AF-375m_User_Guide_1.0.pdf) |
+| Fire-day | A fire-day is one cell and calendar date with at least one cleaned detection. It avoids counting multiple sightings of the same cell on a day as separate days. In the full held-out window this reduced the core count by 23.05%. It does not identify individual ignition events. |
+| OpenStreetMap, OSMnx and road circuity | OpenStreetMap provides community-mapped roads and OSMnx turns them into a network that supports route calculations. Along eligible cell–hub pairs in the locked summary, the median road distance was 2.35× straight-line distance. |
+| NDVI and NDMI | NDVI uses red and near-infrared reflectance to indicate greenness. NDMI uses near- and shortwave-infrared reflectance to indicate moisture-related reflectance. The winter Almora NDMI can also reflect the amount and continuity of vegetation. |
+| Percent south-facing | Count the fraction of terrain pixels pointing into the south-facing range inside each cell. Directly averaging compass degrees can turn north-facing 350° and 10° into an apparent 180° south-facing direction. |
+| Dynamic World and WorldCover | Dynamic World uses a softmax that distributes confidence over land-cover classes, and the project averages tree probabilities over dates and pixels. The Almora maximum was 0.7276, an observed ceiling of the processed feature. WorldCover tree fraction counts classified tree pixels inside the cell. [Brown et al., Dynamic World class probabilities](https://doi.org/10.1038/s41597-022-01307-4) · [ESA, WorldCover product and epochs](https://esa-worldcover.org/en/data-access) |
+| Multicollinearity and VIF | Predictors are collinear when they carry much of the same information. Variance inflation factor measures how redundant a predictor is in a linear predictor set. Winter NDMI had VIF 10.23. |
+| Confounding | A third factor can help explain a pattern between two measured variables. In Almora, settlement, slope and vegetation can all shape the apparent road-distance relationship. |
+| Spearman ρ | Spearman correlation asks whether two variables tend to rank cells in the same order. It can show that higher scores go with more fire-days without requiring a straight-line relationship. |
+| ROC-AUC | AUC is the chance that a randomly chosen fire-positive cell ranks above a randomly chosen negative cell, giving tied scores half credit. Class prevalence does not enter that definition, although performance can change if the classes’ characteristics change. |
+| Spatial block CV and random folds | Cross-validation holds out part of the training data to test a model. With 5 spatial folds, whole tiles are separated so nearby cells cannot routinely act as near-copies in training and validation. Random folds serve as a leakage diagnostic. |
+| SHAP and ablation | SHAP divides an existing prediction among features relative to a reference. Ablation rebuilds the model without a feature to test whether it adds predictive value. Correlated predictors can share or substitute for information. |
+| Oracle ceiling | The oracle uses held-out outcomes. Equal-area ranking gives a hindsight ceiling. A time-limited hub search can still have a solver gap. |
+| Greedy Top-K and MILP | Greedy takes the highest-ranked cells first. A mixed-integer linear program chooses cells jointly. The binary knapsack chooses clear or skip, u_ik rewards selected cells sharing a grid edge, y_j opens a hub, and z_ij routes a fraction of a selected cell’s supply to a hub. |
+| Jaccard overlap | Divide the number of cells both plans select by the number selected in either plan. A small value means crews would visit largely different sites. |
+| Minimum-cost tie-breaking | Once a hub plan nearly fills capacity, several plans can have similar benefit. A small clearing-and-haul penalty favors cheaper plans. The weighted objective can also reorder very close primary scores. |
 
 ## Formula cards
 

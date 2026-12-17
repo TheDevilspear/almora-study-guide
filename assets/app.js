@@ -35,7 +35,7 @@ function lesson(){
  (l.pairs.length?'<h2>Explain it aloud</h2>'+l.pairs.map(([q,a,p,b],i)=>'<details id="pair'+i+'"><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p><aside><b>'+esc(p)+'</b><br>'+esc(b)+'</aside></details>').join(''):'')+
  (page!==11&&A.some(e=>e.topic===page)?'<h3>Find the evidence in V5.3</h3><div class="row">'+A.map((e,i)=>e.topic===page?eLink(i):'').join('')+'</div>':'')+
  '<footer>'+(page>1?link(page-1,'← Back'):'')+'<button id="done" onclick="done()">'+(state.done.includes(page)?'✓ Completed':'Mark complete')+'</button>'+link(page%16+1,page===16?'Start again':'Next · '+L[page].name+' →')+'</footer><p class="fine">'+(persist?'Progress stays in this browser on this device.':'Progress is available during this session only.')+' No account needed.</p>';
- labs[page]();$('main').focus({preventScroll:true});scrollTo(0,0);
+ labs[page]();$('main').focus({preventScroll:true});scrollTo(0,0);beginner(v);
  if(v?.startsWith('q')&&$('pair'+v.slice(1))){let el=$('pair'+v.slice(1));el.open=true;el.scrollIntoView({block:'center'})}
  if(key==='maps')$('maps').scrollIntoView({block:'center'});
 }
@@ -177,5 +177,63 @@ extend(7,()=>{$('lab').insertAdjacentHTML('beforeend','<h2>Read two apparently c
 extend(9,()=>{$('lab').insertAdjacentHTML('beforeend','<h2>How much do assumptions matter?</h2><article id="sensitivity"></article>');sensitivity(0)});
 extend(10,()=>{$('lab').insertAdjacentHTML('beforeend','<h2>Now hold area fixed</h2><article><label>Table 5.11 · Area quota<select id="quota" onchange="areaDemo()">'+opts(A[16].rows.slice(1).map(x=>x[0]+'%'),3)+'</select></label><div id="areaStats" aria-live="polite"></div></article>');areaDemo()});
 extend(13,()=>{$('lab').insertAdjacentHTML('afterbegin','<article><label>Follow ALM_00171<select id="exampleStep" onchange="stepThrough()">'+opts(['1 · Stage 1 master','2 · Access test','3 · Stage 2 scores','4 · Stage 4B assignments'],0)+'</select></label><div id="example" aria-live="polite"></div></article>');stepThrough()});
+
+// The same examples and definitions also ship in the Markdown notes.
+const {topics,terms}=D.beginner;
+const fields=topics[3].flat().find(p=>p.fields).fields;
+function fieldList(query=''){
+ const rows=fields.slice(1).filter(r=>r.join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ $('fieldCount').textContent=rows.length+' of '+(fields.length-1)+' fields · ALM_00171';
+ $('fieldRows').innerHTML=rows.map(([k,v,u,s,d])=>'<div class="field"><code>'+esc(k)+'</code><div><strong>'+esc(v)+'</strong> · '+esc(u)+'<br><small>'+esc(s)+'</small><br>'+esc(d)+'</div></div>').join('')||'<p>Try a shorter name, such as road.</p>';
+}
+function reflectance(){
+ const red=+$('redBand').value/100,nir=+$('nirBand').value/100,swir=+$('swirBand').value/100;
+ for(const [k,v] of Object.entries({redBand:red,nirBand:nir,swirBand:swir}))$(k+'Value').textContent=v.toFixed(2);
+ $('bandsOut').innerHTML=tiles([[( (nir-red)/(nir+red)).toFixed(2),'NDVI · greenness'],[((nir-swir)/(nir+swir)).toFixed(2),'NDMI · moisture']]);
+ $('bounce').setAttribute('stroke-width',2+nir*12);
+}
+function optics(){
+ return `<div class="optics"><svg viewBox="0 0 360 174" role="img" aria-label="Sunlight hits leaves. A satellite measures reflected near-infrared light. The arrow widens with reflectance.">
+ <defs><marker id="tip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="#ffcd65" d="M0 0L10 5L0 10Z"/></marker></defs>
+ <rect width="360" height="174" rx="14" fill="#153f40"/><circle cx="49" cy="32" r="17" fill="#ffcd65"/>
+ <path d="M72 46L163 120" stroke="#ffcd65" stroke-width="6" marker-end="url(#tip)"/>
+ <path id="bounce" d="M197 120L281 49" stroke="#ffcd65" marker-end="url(#tip)"/>
+ <g transform="translate(305 30) rotate(28)" fill="#85bdd6" stroke="white"><rect x="-34" y="-7" width="68" height="14"/><rect x="-9" y="-13" width="18" height="26" fill="#f9eaca"/></g>
+ <path fill="#89d69b" d="M180 145Q144 150 139 123Q174 122 180 145Q186 122 221 123Q216 150 180 145"/>
+ <g fill="white" font-size="13" text-anchor="middle"><text x="50" y="83">Sunlight</text><text x="291" y="91">Reflected NIR</text><text x="180" y="164">Leaf canopy</text></g></svg>
+ <h3>Change the reflected fraction</h3><p>Increase SWIR alone. Which index falls? Watch the two values below.</p>`+
+ [['redBand','Red · B4',20],['nirBand','NIR · B8',60],['swirBand','SWIR · B11',40]].map(([id,name,v])=>`<label>${name} <output id="${id}Value"></output><input type="range" min="1" max="100" id="${id}" value="${v}" oninput="reflectance()"></label>`).join('')+
+ '<div id="bandsOut" aria-live="polite"></div><small>Only NDMI falls. SWIR appears in its formula, while NDVI uses red and NIR.</small></div>';
+}
+function partHTML(p){
+ if(typeof p==='string')return '<p>'+esc(p)+'</p>';
+ if(Array.isArray(p)){
+  if(page!==10)return table(p);
+  return table(p.slice(0,-1))+'<details><summary>Reveal the 2024–26 observations</summary>'+table([p[0],p.at(-1)])+'<p>'+esc(topics[10][0][3])+'</p></details>';
+ }
+ if(p.code)return '<pre tabindex="0"><code>'+esc(p.code)+'</code></pre>';
+ if(p.fields)return '<label>Find a field by name, source or meaning<input type="search" id="fieldQuery" placeholder="Try slope or FIRMS" oninput="fieldList(this.value)"></label><small id="fieldCount" aria-live="polite"></small><div id="fieldRows"></div>';
+ if(p.pixels)return '<div class="pixels">'+p.pixels.flat().map(v=>'<span style="background:rgba(23,158,105,'+Math.min(+v*.75,.6)+')">'+v+'</span>').join('')+'</div>';
+}
+function beginner(v){
+ const blocks=topics[page]||[], words=terms[page];
+ const local=words?'<details class="terms"><summary>Words in this lesson · '+words.map(r=>esc(r[0])).join(' / ')+'</summary>'+words.map(([k,d])=>'<p><strong>'+esc(k)+'</strong> · '+esc(d)+'</p>').join('')+'</details>':'';
+ $('lab').insertAdjacentHTML('beforebegin',local+blocks.map(([title,...parts],i)=>{
+  let html=parts.map((p,j)=>page===10&&j===2?'':partHTML(p)).join('');
+  if(page===3&&i===0)html+=optics();
+  if(page===1)html+='<div class="row">'+link(3,'Explore the data')+link(5,'Learn the maths')+link(10,'Compare both squares')+'</div>';
+  return '<details class="primer" id="primer'+i+'" '+(i===0&&[1,3,5,10].includes(page)?'open':'')+'><summary>'+esc(title)+'</summary>'+html+'</details>';
+ }).join(''));
+ if(page===3){fieldList();reflectance()}
+ if(v?.startsWith('intro')){
+  const target=$('primer'+Number(v.slice(5)));
+  if(target){target.open=true;target.scrollIntoView()}
+ }
+ if(page===3&&v?.startsWith('field-')){
+  $('primer2').open=true;$('fieldQuery').value=v.slice(6);fieldList(v.slice(6));$('primer2').scrollIntoView();
+ }
+}
+for(const [n,blocks] of Object.entries(topics))blocks.forEach(([t,...ps],i)=>index.push([ids[n-1]+'/intro'+i,t,ps.filter(p=>typeof p==='string').join(' ')]));
+for(const [k,,unit,source,desc] of fields.slice(1))index.unshift(['datasets/field-'+k,k,source+' · '+unit+' · '+desc]);
 
 addEventListener('hashchange',lesson);lesson();
